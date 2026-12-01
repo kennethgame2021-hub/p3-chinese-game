@@ -57,6 +57,8 @@ All answers are tap-only. Children do not need to type Chinese:
   explanations are shown after answering.
 - The first-term papers are blank in the source photos; some answer keys were
   derived from the passages. Please review any uncertain item with the child.
+- Paper C《京都遊記》事件排序：文章以「看照片回憶」開頭；遊戲按真實事情時序
+  （先遊覽清水寺、祇園、下午茶、金閣寺，最後看照片）設定答案，家長可與孩子討論。
 - The source papers do not include a composition section, so the game focuses
   on language knowledge, sentence work, punctuation and reading comprehension.
 - The game stores progress only in the current browser; 「重設全部進度」 clears it.
