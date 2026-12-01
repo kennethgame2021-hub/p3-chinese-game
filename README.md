@@ -55,6 +55,8 @@ All answers are tap-only. Children do not need to type Chinese:
   scores were removed.
 - Open-ended questions are converted to tap-only options; model answers and
   explanations are shown after answering.
+- Multiple-choice options are shuffled on every attempt, so the correct answer
+  is not always A.
 - The first-term papers are blank in the source photos; some answer keys were
   derived from the passages. Please review any uncertain item with the child.
 - Paper C《京都遊記》事件排序：文章以「看照片回憶」開頭；遊戲按真實事情時序

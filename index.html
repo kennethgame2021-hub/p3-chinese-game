@@ -894,7 +894,7 @@ function revNav(d){
 // QUIZ
 function startRounds(){
   var u=DATA[S.cur];
-  S.rq=u.questions.slice();shuffle(S.rq);
+  S.rq=u.questions.slice();shuffle(S.rq);S.rq.forEach(shuffleChoice);
   S.ri=0;S.pts=[0,0];S.turn=0;
   showScreen('quiz');renderQ();
 }
@@ -1088,6 +1088,7 @@ function renderPaperIntro(){
 }
 function startPaper(){
   E.sec=0;E.item=0;E.earned=0;E.secEarned={};E.wrong=[];E.board=null;E.mcDone=false;
+  E.paper.sections.forEach(function(s){(s.items||[]).forEach(shuffleChoice);});
   renderExam();
 }
 function curSec(){return E.paper.sections[E.sec]}
@@ -1652,6 +1653,7 @@ function retryWrong(){
       qs.push({q:'在以下句子的空格應填甚麼標點？'+disp,opts:o6.opts,ans:o6.ans,explain:'正確答案：'+w.correct});
     }
   });
+  qs.forEach(shuffleChoice);
   E.retry=qs;E.retryIdx=0;E.retryAnsDone=false;
   showScreen('exam');renderRetry();
 }
@@ -1688,6 +1690,21 @@ function renderRetryDone(){
 
 // UTILS
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function shuffleChoice(q){
+  if(!q||!q.opts||q.ans===undefined)return;
+  var pairs=q.opts.map(function(o,i){return {o:o,i:i}});
+  shuffle(pairs);
+  var old=q.ans;
+  q.opts=pairs.map(function(p){return p.o});
+  if(Object.prototype.toString.call(old)==='[object Array]'){
+    q.ans=old.map(function(a){
+      for(var i=0;i<pairs.length;i++){if(pairs[i].i===a)return i;}
+      return -1;
+    }).sort(function(a,b){return a-b});
+  }else{
+    for(var j=0;j<pairs.length;j++){if(pairs[j].i===old){q.ans=j;break;}}
+  }
+}
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 function typeLabel(t){return{mc:'選擇題',tf:'是非題',fill:'填充題',multi:'多選題'}[t]||t}
 function resetAll(){if(confirm('確定要重設所有進度嗎？')){S.stars={};saveProgress();renderHome();totalStars()}}
