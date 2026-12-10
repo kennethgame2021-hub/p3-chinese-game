@@ -220,7 +220,23 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
 .punc-blank.ok{border-color:#06d6a0;background:#e9fbf7;color:#0b7d6f}
 .punc-blank.no{border-color:#ef476f;background:#ffe9ef;color:#a0244a}
 .punc-ans{font-size:.9rem;color:#a0244a;font-weight:900;margin-left:4px}
-@media(max-width:620px){.vennzones{grid-template-columns:1fr}.mgrid,.catwrap{gap:8px}.mcell,.citem{font-size:.92rem;padding:8px}.vchip{font-size:.92rem}.hero h1{font-size:1.45rem}.qtext{font-size:1.15rem}.passage{max-height:280px}.punc-text{font-size:1.05rem}}
+.report{background:#fff;border:3px solid #d8ccff;border-radius:22px;padding:18px 16px;margin-top:16px;text-align:left;box-shadow:0 6px 18px rgba(90,90,160,.08)}
+.report h3{font-size:1.12rem;margin:14px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.report .rep-sub{color:#7a7fae;font-weight:700;line-height:1.7;font-size:.95rem}
+.skill-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-bottom:2px dashed #eeeaff}
+.skill-name{font-weight:900;flex:1;min-width:130px}
+.skill-pill{font-weight:900;font-size:.9rem;padding:4px 12px;border-radius:999px;background:#e9fbf7;color:#0b7d6f;white-space:nowrap}
+.skill-pill.weak{background:#fff3d6;color:#b07d00}
+.skill-pill.na{background:#f1ebff;color:#7a7fae}
+.advice{background:#fff7e0;border:2px solid #ffd76b;border-radius:16px;padding:12px 14px;margin:10px 0;line-height:1.8;font-weight:700;color:#6b5200}
+.advice ul{margin:6px 0 0 20px}
+.review-tip{background:#f8f5ff;border:2px solid #e2d9ff;border-radius:14px;padding:10px 14px;margin:8px 0;line-height:1.8;font-size:.95rem}
+.review-tip summary{cursor:pointer;font-weight:900;color:#6c5ce7}
+.weak-chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.weak-chip{background:#ffe9ef;border:2px solid #ffd1de;color:#a0244a;font-weight:900;border-radius:999px;padding:4px 12px;font-size:.9rem}
+.report .wrong-item{text-align:left}
+.practice-done .bigscore{font-size:2.6rem}
+@media(max-width:620px){.vennzones{grid-template-columns:1fr}.mgrid,.catwrap{gap:8px}.mcell,.citem{font-size:.92rem;padding:8px}.vchip{font-size:.92rem}.hero h1{font-size:1.45rem}.qtext{font-size:1.15rem}.passage{max-height:280px}.punc-text{font-size:1.05rem}.report{padding:14px}.skill-name{min-width:100px}}
 </style>
 </head>
 <body>
@@ -245,7 +261,7 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
 <div id="screen-home" class="screen">
   <div class="hero">
     <h1>小三中文科學習遊戲</h1>
-    <p>親子溫習 &#9733; 詞語、句子、標點、閱讀理解 + 三份模擬卷<br>全部答案點選作答，毋須打字；第一段考兩份試卷收在下方「重溫」。</p>
+    <p>親子溫習 &#9733; 詞語、句子、標點、閱讀理解 + 中閱特訓 + 模擬卷<br>完成每課即看「學習報告」，找出弱點並立即做相關練習；全部答案點選作答，毋須打字。</p>
   </div>
   <div class="card">
     <div class="modes">
@@ -264,14 +280,16 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
   </div>
   <h2 class="sec-title">第二段考準備 <span class="tag t3">八個單元 + 小測</span></h2>
   <div class="unit-grid" id="newUnitGrid"></div>
-  <h2 class="sec-title">第二段考模擬卷 C <span class="tag t3">點選作答</span></h2>
+  <h2 class="sec-title">中閱特訓（補習題） <span class="tag t3">閱讀 + 語文運用</span></h2>
+  <div class="unit-grid" id="zhongyueUnitGrid"></div>
+  <h2 class="sec-title">第二段考模擬卷（C + 中閱卷 D） <span class="tag t3">點選作答</span></h2>
   <div class="paper-grid" id="newPaperGrid"></div>
   <details class="old-details" id="oldSection">
     <summary>第一段考重溫（兩份第一段考試卷 A/B）</summary>
     <h2 class="sec-title">第一段考模擬卷 <span class="tag t3">點選作答</span></h2>
     <div class="paper-grid" id="paperGrid"></div>
   </details>
-  <div class="footer-note">玩法：先看「溫習小錦囊」，再答題。答錯時會顯示解說，溫故知新！<br>每完成一單元獲 1 顆星；模擬小測、模擬卷按分數換星。<br>詞語、句子、標點全部點選作答，小朋友不用輸入中文。</div>
+  <div class="footer-note">玩法：先看「溫習小錦囊」，再答題。完成後看「學習報告」，按「立即加強練習」針對弱點再做相關題目。<br>每完成一單元獲 1 顆星；模擬小測、模擬卷按分數換星。<br>詞語、句子、標點全部點選作答，小朋友不用輸入中文。</div>
 </div>
 
 <div id="screen-review" class="screen">
@@ -282,10 +300,11 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
     <span class="fcount" id="revCount">1 / 1</span>
     <button class="btn btn-ghost" onclick="revNav(1)">下一張</button>
   </div>
-  <div class="next-row"><button class="btn btn-primary" onclick="startRounds()">開始答題！</button></div>
+  <div class="next-row"><button class="btn btn-primary" id="reviewNextBtn" onclick="startRounds()">開始答題！</button></div>
 </div>
 
 <div id="screen-quiz" class="screen"></div>
+<div id="screen-practice" class="screen"></div>
 <div id="screen-match" class="screen"></div>
 <div id="screen-order" class="screen"></div>
 <div id="screen-exam" class="screen"></div>
@@ -309,9 +328,35 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
 </div>
 
 <script>
-function MC(q,o,a,e){return{type:'mc',q:q,opts:o,ans:a,explain:e}}
-function TF(q,a,e){return{type:'tf',q:q,ans:a,explain:e}}
-function MU(q,o,a,e){return{type:'multi',q:q,opts:o,ans:a,explain:e}}
+function MC(q,o,a,e,s){return{type:'mc',q:q,opts:o,ans:a,explain:e,skill:s||''}}
+function TF(q,a,e,s){return{type:'tf',q:q,ans:a,explain:e,skill:s||''}}
+function MU(q,o,a,e,s){return{type:'multi',q:q,opts:o,ans:a,explain:e,skill:s||''}}
+function RMC(p,q,o,a,e,s){var x=MC(q,o,a,e,s);x.passage=p;return x}
+function RTF(p,q,a,e,s){var x=TF(q,a,e,s);x.passage=p;return x}
+function RMU(p,q,o,a,e,s){var x=MU(q,o,a,e,s);x.passage=p;return x}
+
+// 學習報告用的能力分類與改善提示（Summary Enhancement）
+var SKILLS={
+ vocab:{name:'詞義理解',tip:'先讀完整句，找出上下文線索，再選最符合句意的詞語。'},
+ colloc:{name:'詞語配搭',tip:'留意詞語的固定配搭，例如「表現出色」「把握時機」；平日多讀完整句子。'},
+ synonym:{name:'近義詞辨析',tip:'比較近義詞的詞義輕重和搭配對象，不要只看表面意思。'},
+ idiom:{name:'成語運用',tip:'先理解成語的意思，再放回句子讀一讀，看是否通順。'},
+ conj:{name:'關聯詞',tip:'先判斷前後句的關係（因果、轉折、遞進、假設），再配對關聯詞。'},
+ rewrite:{name:'句子改寫',tip:'看清題目要求（反問、轉折、遞進），保留原意，只改句式和關聯詞。'},
+ expand:{name:'擴張句子',tip:'找出可以修飾的名詞和動作，加入「形容詞＋的」或「副詞＋地」。'},
+ rhetoric:{name:'修辭辨析',tip:'比喻有「像、好像」；擬人把事物當人寫；排比要有三句或以上相似結構；反問用疑問句表達肯定意思。'},
+ order:{name:'排句成段',tip:'先找時間詞和關聯詞，再按事情發生的先後次序排列。'},
+ punct:{name:'標點符號',tip:'說話前用冒號，說話內容用引號；並列詞語用頓號，句子完結用句號。'},
+ narr:{name:'記敘文閱讀',tip:'閱讀記敘文先找六要素：時間、地點、人物、起因、經過、結果；人物性格要有文中例子支持。'},
+ practical:{name:'實用文閱讀',tip:'先看標題和目的，再找對象、日期、時間、地點和報名方法；小心「不是」和「不符合」。'},
+ radical:{name:'部首筆畫',tip:'先找出字的部首，再數部首以外的筆畫；不確定的字可以拆開部件數一數。'},
+ sentence:{name:'句子運用',tip:'先讀完整句，留意主語、動作和賓語，再判斷句子是否通順。'}
+};
+
+var UNIT_KEYS=['u1','u2','u3','u4','u5','u6','u7','u8','z1','z2','z3'];
+var MAIN_UNIT_KEYS=['u1','u2','u3','u4','u5','u6','u7','u8'];
+var ZHONGYUE_KEYS=['z1','z2','z3'];
+
 var DATA={
 u1:{
 id:'u1',num:'第一單元',title:'詞語補給站',tag:'供詞填充、詞義與配詞',cls:'uc4',
@@ -457,7 +502,215 @@ questions:[
 {type:'mc',q:'「蝴蝶偵察隊」的報名截止日期是哪天？',opts:['5月26日','5月13日','5月14日','5月1日'],ans:0,explain:'海報寫申請日期：5月14日至5月26日。',passage:'歡迎成為「蝴蝶偵察隊」成員……申請日期：5月14日至5月26日。'}
 ]}
 ,
-quiz:{id:'quiz',num:'模擬小測',title:'中文小測驗',tag:'綜合八個單元',cls:'ucm',questions:[]}
+quiz:{id:'quiz',num:'模擬小測',title:'中文小測驗',tag:'綜合各單元',cls:'ucm',
+ review:[{t:'模擬小測',d:'從各單元隨機抽取 20 題，完成後會顯示學習報告，找出弱點並立即做相關加強練習。'}],
+ questions:[]}
+};
+
+// ===== 中閱特訓 passage bank (adapted from the 中閱 workbook) =====
+var P_OCEAN='聰明的海豚在訓練員的指示下，做出各種高難度的花式動作，無論是翻騰、跳圈、凌空接物等，都十分精彩。海豚表演在雷鳴般的掌聲中結束了，我們帶着興奮的心情回家。\n開學時，爸爸答應如果我取得好成績，以及表現乖巧的話，就帶我到海洋公園去。趁着今天是新年假期，我們便一早出發。購票後，我們先前往「兒童王國」。我和妹妹乘旋轉木馬，爸爸、媽媽和哥哥坐小摩天輪。我們又依次參觀了「金魚館」、「鸚鵡樂園」和「熊貓館」，然後才乘纜車到山頂去。\n到了「山上機動城」，哥哥、妹妹和我迫不及待要玩過山車。媽媽怕刺激，只肯替我們拍照留念。爸爸說難得來到，總要認識一下海洋生物，於是我們到「海洋館」和「鯊魚館」去。直到「海洋劇場」表演快開始，我們才到看台找個好位置坐下。\n今天，我們過得很愉快。';
+var P_MARIA='瑪利亞是一個瑞典女孩，一出生便失去了一雙手臂，而她的雙腳是一長一短的。醫生建議瑪利亞的父母把這個嚴重殘缺的孩子交給社會福利機構撫養，因為如果由他們自己撫養，實在太辛苦了！瑪利亞的父母陷入了艱難的抉擇中。最後，瑪利亞的爸爸說：「無論瑪利亞有沒有手臂，她都需要一個家。」\n身體殘缺的瑪利亞會做的事情很多：畫畫、游泳、烹飪、駕駛汽車等，許多看似沒有手臂的人不可能做到的事，她都一一做到了。她還自小習泳，十五歲加入國家隊，十八歲在公開賽中打破世界紀錄，並且以蝶式勇奪多面金牌。瑪利亞也熱愛音樂，後來更成為了知名的演唱家，發行了八張專輯。\n瑪利亞的身體雖然嚴重殘缺，但她的父母並沒有因此而放棄她，反而悉心培育她。瑪利亞也沒有怨天尤人，她比常人付出多倍努力去學習每一件事情。試想想沒有一雙手臂，生活上會遇到多少困難？瑪利亞卻沒有自卑，反而坦然地說：「我不需要手臂，因為人生的快樂並不在於有沒有手臂，而是生活中有沒有愛。」';
+var P_CARD='親愛的小明表哥：\n我參加了「香港小學生花式溜冰比賽」，比賽那天剛好是週末，所以我想邀請你到場為我打氣。比賽的詳情如下：\n日期：四月二十一日（星期六）\n時間：下午二時\n地點：協和公園溜冰場\n比賽後，我想和你一起逛書局，請你為我挑選基本適合小學生閱讀的長篇小說。然後，我們可以一起去探望外祖父、外祖母。\n(3) 表弟\n瑞民\n四月十四日';
+var P_LAM='今天早上七時，我便到達學校門口。為甚麼我會提早回校？因為我昨天忘了帶作業本回家，所以想儘快回教室補做功課。我本來擔心學校大門還沒有開，誰知道校工林伯比我更早到達學校呢！他看到我，便精神奕奕地向我說一聲「早安」。我笑了笑，也向他揮手打招呼。\n上午的課很快便完了，小息時，我在操場又碰見林伯。他站在梯子上，正在修剪樹葉。我抬起頭，看見林伯的衣服被汗水浸濕，臉也被曬得通紅，不禁想：學生和老師都有小息，為甚麼校工叔叔沒有小息呢？\n到了午飯時間，林伯吃力地把裝滿飯盒的飯箱搬進教室裏，讓同學上前排隊拿盒飯。輪到我的時候，我看到林伯站在旁邊擦着汗，臉上露出疲累的神情，於是悄悄地問：「林伯，要休息一會兒嗎？」林伯聽了我的話，笑了笑，說：「我不累，我有很多工作還沒完成，你趕快去吃飯吧！」\n吃過飯後，我上了一下午的課，感到十分疲倦，只想快點回家休息。走到校門附近，我又看到林伯為花園澆水。我想起林伯勞累的樣子，心中充滿感動。原來我的校園之所以那樣整潔，都是因為校工叔叔默默地付出。想到這裏，我忍不住走到林伯的身旁，感激地說：「辛苦您了！」';
+var P_ELEPHANT='常樂村是不少動物居住的地方，可是一場洪水把一些村民的房屋沖毀了。於是大力象爸爸召集家裏的成員開會，討論重建家園的問題。\n對於用甚麼材料蓋房子，懶惰的弟弟想省力氣，便說：「建草屋吧！只需半天時間便能完成，既簡單又快捷。」姐姐搖搖頭說：「大風一吹，草屋就會倒下。不如用木頭吧，比較堅固。」話音剛落，她又擔心地說：「不行，萬一遇上山火……」這時，大家都沒有想到更好的建議，感到十分苦惱。大力象爸爸越想越着急，便使勁地把一顆小石頭踢向路邊的大樹，刮破了一小片樹皮。這時他恍然大悟，高興地說：「如果我們用堅硬的石頭建房子，就不怕狂風、暴雨和山火了！」大家聽了都稱讚大力象爸爸，並紛紛舉手贊成。\n第二天，大力象一家開始分工合作興建石屋。大力象爸爸向鄰居豬爺爺借了一本《建築大全》，記下了所需的材料和建造方法。首先，大力象爸爸和弟弟負責搬運石頭。接着，媽媽就把一塊塊石頭堆砌起來，再用泥土緊緊地黏合。最後，姐姐在外牆塗上色彩繽紛的油漆，一座既堅固又美觀的房子便建成了。\n後來，大力象一家還幫助豬爺爺建了新房子。房子完工後，豬爺爺送來了一張感謝卡，卡上寫着：「謝謝！你們真是我的好鄰居！」\n大力象爸爸看着大家團結合作的成果，感到非常開心和安慰。';
+var P_BIRD='今天是我的生日，媽媽特意請假帶我到海洋公園遊玩。我知道媽媽平日的工作十分繁重，今天竟然可以在百忙中抽空一天來陪伴我，我心裏樂透了！\n今天是我第二次遊覽海洋公園，我們先去探望久違了的「朋友們」。上午，我們先去「海洋劇場」欣賞海豚表演，海豚跟着訓練員的指示做出各種動作，可愛極了。接着，我們去「鯊魚館」近距離觀看鯊魚，鯊魚張開滿是牙齒的大口，把我嚇得呆住了。然後我們再到「海洋奇觀」跟深海魚類打招呼，深海魚類樣子奇特，有些頭上更頂着「燈泡」，很有趣。\n下午，我們認識了不少「新朋友」，其中最吸引我的是「雀鳥劇場」裏的鳥兒。鳥兒們十分聰明，有的會走鋼絲，有的會翻筋斗，還有的會聞歌起舞。鸚鵡很乖巧，只要訓練員一發出口哨聲，躲在樹上的鸚鵡便會像一架直升機似的降落在訓練員的肩膀上。每次牠們這樣做，場內就會響起熱烈的掌聲。表演完後，訓練員還讓一隻鮮紅色羽毛的鸚鵡站在我的手臂上，跟我一起拍照呢！這讓我的生日更添歡樂了！\n太陽下山了，我還捨不得離開。我真想多接近這些可愛的鳥兒，跟牠們成為好朋友。';
+var P_XIAOWEI='小蔚一早起來，覺得全身乏力，喉嚨像被火燒似的疼得要命，連聲音也發不出來了。媽媽摸了摸小蔚的額頭，又拿出體溫計幫她量度體溫，發現小蔚發高燒。媽媽說：「又發高燒又嗓子疼，可能是得流行性感冒了。你今天不能上學，要在家裏休息。」這天，媽媽也請假在家陪小蔚。\n上午吃過退燒藥後，小蔚在牀上昏昏沉沉地睡去。在夢中，小蔚發現自己泡在一個冰涼的水池裏，無論如何都游不到池邊。她一下子驚醒過來，才發現自己全身真的濕漉漉的，原來這是因為自己在睡覺的時候出了一身的汗。濕漉漉的睡衣裹在身上很不好受，小蔚想洗個熱水澡，不過沒有力氣從牀上爬起來。這時細心的媽媽拿出在溫水裏搓過的毛巾，溫柔地幫小蔚擦了擦身，又給她換上一身乾淨的睡衣。小蔚感到舒服了，又沉沉地睡去。\n中午的時候，小蔚醒過來，覺得肚子餓得咕咕直叫。這時，媽媽把早已經準備好的雪耳蓮子湯端了過來。甜甜滑滑的雪耳既開胃，又容易下嚥，小蔚一下子吃了兩大碗。\n晚上爸爸下班回來，他吃過晚飯就把客廳的躺椅搬到小蔚的房間，坐在椅子上看護着小蔚。第二天早上醒來，小蔚發現爸爸居然在躺椅上睡了一夜。\n在爸爸媽媽無微不至的照顧下，小蔚沒過兩天就完全康復了。小蔚在心裏暗暗地想着：等爸爸媽媽年紀大了，頭髮白了，我就要像他們照顧我那樣，細心地照顧他們。';
+var P_MINGZE='班長明澤是我的好朋友，我們常常形影不離，一起溫習功課，一起打球。他品學兼優，樂於助人，是同學們的好榜樣。可是，昨天測驗時，我卻看到一件叫人難以置信的事！\n昨天，羅老師突然宣布要進行小測驗。正當大家都在埋頭作答時，我偶一抬頭，竟然看見前座的明澤偷偷地打開抽屜裏的書本來看！我看看羅老師，再看看已合上課本的明澤，顯然，羅老師並沒有發現明澤作弊。\n放學後，我們如常一起回家，但大家都非常沉默。當我故意提起下午的測驗時，明澤說他有把握能取得好成績，我頓時無言以對。\n整個晚上，我感到十分苦惱。如果我告訴明澤，他還會跟我做朋友嗎？羅老師又會相信我嗎？但不說出實情，我不就成了「幫兇」嗎？我應該怎樣做呢？\n今天，我踏着沉重的步伐來到教員室門外，卻發現羅老師正在與明澤說話，而明澤則低着頭哭泣。明澤出來的時候，一臉慚愧地看着我，並把整件事情告訴我，他說：「我不是個好學生！」我拍拍他的肩膀說：「不！你能勇於承認錯誤，坦白地說出真相，是一個好學生啊！」';
+
+// ===== 中閱特訓單元 =====
+DATA.z1={
+ id:'z1',num:'中閱特訓一',title:'篇章閱讀與語文運用（一）',tag:'海洋公園、瑪利亞、邀請卡 + 詞語成語',cls:'uc4',
+ skills:[{id:'narr',review:0},{id:'practical',review:1},{id:'vocab',review:2},{id:'colloc',review:2},{id:'order',review:0},{id:'idiom',review:2}],
+ review:[
+ {t:'記敘文閱讀策略',d:'先找出時間、地點、人物、起因、經過、結果；留意作者的感受和文章教訓。回答人物性格題時，要用文中的行動或說話支持。'},
+ {t:'實用文閱讀策略',d:'先看標題和目的，再找對象、日期、時間、地點和活動內容。回答時要按卡上的原文，不要自己猜想。'},
+ {t:'詞語與成語',d:'先把句子讀完整，找出上下文線索；成語要先理解意思，再放回句子檢查是否通順。'}
+ ],
+ questions:[
+ RMC(P_OCEAN,'這篇文章的體裁是甚麼？',['記敘文','說明文','實用文','詩歌'],0,'全文記述一家人遊覽海洋公園的經過，是記敘文。','narr'),
+ RMC(P_OCEAN,'作者在海洋公園首先到哪裏遊玩？',['兒童王國','海洋劇場','山上機動城','海洋館'],0,'文中說購票後先前往「兒童王國」。','narr'),
+ RMC(P_OCEAN,'為甚麼「我們」要到看台找個好位置坐下？',['因為海洋劇場表演快要開始','因為看台有冷氣','因為媽媽想看風景','因為爸爸要拍照'],0,'文中說直到「海洋劇場」表演快開始，才到看台找好位置。','narr'),
+ RMC(P_OCEAN,'以下哪個遊覽次序正確？',['兒童王國→山上機動城→海洋館→海洋劇場','海洋館→兒童王國→海洋劇場→山上機動城','山上機動城→兒童王國→海洋劇場→海洋館','海洋劇場→海洋館→兒童王國→山上機動城'],0,'先到兒童王國，再乘纜車到山上機動城，然後參觀海洋館，最後到海洋劇場。','order'),
+ RMC(P_MARIA,'第二段主要是描述甚麼？',['瑪利亞會做的事情','瑪利亞身體的缺陷','瑪利亞奪得金牌的時刻','瑪利亞成為演唱家的經過'],0,'第二段列舉瑪利亞做到的各種事情。','narr'),
+ RMC(P_MARIA,'下列哪一項不是瑪利亞值得我們學習的地方？',['她打破了游泳世界紀錄','她沒有因失去雙臂而自卑','她努力學習每一件事情','她雖然殘缺卻沒有放棄'],0,'打破世界紀錄是成就，不是值得學習的態度；其餘三項都是她的態度。','narr'),
+ RMC(P_MARIA,'瑪利亞是一個怎樣的人？',['樂觀積極，沒有因殘缺而自卑','悲觀消極，常常埋怨','容易放棄，依賴別人','驕傲自大，不肯努力'],0,'文中說她沒有自卑，反而坦然面對，努力學習。','narr'),
+ RMC(P_CARD,'這是一張甚麼卡？',['邀請卡','賀卡','感謝卡','慰問卡'],0,'卡中邀請表哥到場看比賽，是邀請卡。','practical'),
+ RMC(P_CARD,'比賽在哪裏舉行？',['協和公園溜冰場','楊和公園溜冰場','香港書展','海洋公園'],0,'卡中寫地點：協和公園溜冰場。','practical'),
+ RMC(P_CARD,'發卡人寫這張卡的目的是甚麼？',['邀請表哥觀看花式溜冰比賽','感謝表哥為自己挑選圖書','邀請表哥一起探望祖父','約表哥一起逛書店'],0,'卡中說想邀請表哥到場為自己打氣，觀看花式溜冰比賽。','practical'),
+ MC('在老師的____下，我們完成了這項實驗。',['指示','指揮','指導','指定'],0,'「指示」指上級或長輩的說明和指導，最符合句意。','vocab'),
+ MC('列車終於到達月台了！人們都____擠進車廂。',['迫不及待','慢條斯理','不慌不忙','戀戀不捨'],0,'「迫不及待」形容非常急切，急得不能再等。','colloc'),
+ MC('「得意忘形」的意思是甚麼？',['過於高興而失去常態','得到利益後想得到更多','做事不認真，有始無終','說不出話來'],0,'「得意忘形」指過於高興而失去常態。','idiom')
+ ]};
+
+DATA.z2={
+ id:'z2',num:'中閱特訓二',title:'篇章閱讀與語文運用（二）',tag:'校工林伯、大力象、雀鳥劇場 + 標點重組',cls:'uc2',
+ skills:[{id:'narr',review:0},{id:'order',review:1},{id:'punct',review:2},{id:'rhetoric',review:2}],
+ review:[
+ {t:'段意與人物',d:'用「誰＋做甚麼＋結果」概括每段。人物性格題要有文中例子支持，例如行動、說話或別人的評價。'},
+ {t:'事件排序',d:'先找時間詞（先、接着、然後、最後）和事情發展；排好後由頭讀一次，看是否通順。'},
+ {t:'標點與修辭',d:'說話前用冒號，說話內容用引號。比喻有「像、好像」；擬人把事物當人寫。'}
+ ],
+ questions:[
+ RMC(P_LAM,'林伯在甚麼時候開始工作？',['七時前','七時半','八時','八時半'],0,'「我」七時到校時，林伯已比他更早到達，所以是七時前。','narr'),
+ RMC(P_LAM,'為甚麼林伯的衣服會被汗水浸濕？',['因為他的工作很辛苦','因為他被人捉弄了','因為他不小心弄濕了','因為他不會修剪樹葉'],0,'文中說他站在梯子上修剪樹葉，衣服被汗水浸濕。','narr'),
+ RMC(P_LAM,'根據文章內容，下面哪一項不是林伯的工作？',['收集功課','修剪樹葉','搬運飯箱','為花園澆水'],0,'文中沒有說林伯收集功課；其餘三項都是他的工作。','narr'),
+ RMC(P_LAM,'你覺得作者欣賞林伯對學校的貢獻嗎？',['欣賞，因為林伯默默付出，令校園整潔','不欣賞，因為林伯工作太慢','欣賞，因為林伯替他做功課','不欣賞，因為林伯沒有小息'],0,'文末作者感激地說「辛苦您了」，可見他欣賞林伯默默付出。','narr'),
+ RMC(P_ELEPHANT,'下列哪一項是第二段的內容？',['記述大力象一家討論用甚麼材料蓋房子的經過','說明大力象一家蓋房子的原因','解釋大力象一家召開家庭會議的原因','記述大力象一家搬家的經過'],0,'第二段寫一家人討論用草、木還是石頭蓋房子。','narr'),
+ RMC(P_ELEPHANT,'文中記述大力象爸爸「使勁地把一塊小石頭踢向路邊的大樹」，這說明甚麼？',['大力象爸爸非常着急','大力象爸爸脾氣不好','大力象爸爸十分生氣','大力象爸爸極之興奮'],0,'他因為想不到更好的建議而着急，所以使勁踢石頭。','narr'),
+ RMC(P_ELEPHANT,'以下哪個次序正確？',['弟弟建議蓋草屋→媽媽把石頭堆起→姐姐在外牆塗上油漆→大力象一家幫豬爺爺起房子','媽媽把石頭堆起→弟弟建議蓋草屋→大力象一家幫豬爺爺起房子→姐姐在外牆塗上油漆','大力象一家幫豬爺爺起房子→姐姐在外牆塗上油漆→媽媽把石頭堆起→弟弟建議蓋草屋','姐姐在外牆塗上油漆→弟弟建議蓋草屋→媽媽把石頭堆起→大力象一家幫豬爺爺起房子'],0,'先討論建屋材料，再建屋，最後幫助豬爺爺建房子。','order'),
+ RMC(P_ELEPHANT,'你認為大力象是一個怎樣的人？',['樂於幫助別人','懶惰省力','容易放棄','自私自利'],0,'他幫助豬爺爺建房子，是樂於助人。','narr'),
+ RMC(P_BIRD,'為甚麼「我」心裏樂透了？',['因為媽媽抽空陪伴「我」','因為「我」可以到海洋公園遊玩','因為「我」能夠和動物見面','因為「我」收到生日禮物'],0,'文中說媽媽平日工作繁重，今天竟然抽空陪伴，所以「我」樂透了。','narr'),
+ RMC(P_BIRD,'第二段中「我」所指出的「朋友們」，指的是甚麼？',['海洋公園的海上動物','「我」的同學','海洋公園的職員','海洋公園的鳥兒'],0,'第二段寫去探望海豚、鯊魚、深海魚類等「朋友們」。','narr'),
+ RMC(P_BIRD,'「鸚鵡便會像一架直升機似的降落在訓練員的肩膀上」用了甚麼修辭手法？',['比喻','擬人','排比','誇張'],0,'用「像」把鸚鵡降落比作直升機，是比喻。','rhetoric'),
+ RMC(P_BIRD,'這篇文章主要記述甚麼？',['「我」遊覽海洋公園的經過','「我」喜歡鳥兒的原因','「我」遊覽雀鳥劇場的經過','「我」的生日禮物'],0,'全文記述「我」在海洋公園遊覽的經過和感受。','narr'),
+ MC('以下哪句標點正確？',['老師問：「你們覺得故事的主角誠實嗎？」','老師問「你們覺得故事的主角誠實嗎？」','老師問：你們覺得故事的主角誠實嗎？','老師問：「你們覺得故事的主角誠實嗎？'],0,'說話前用冒號，說話內容用引號包着，最後用問號和引號。','punct')
+ ]};
+
+DATA.z3={
+ id:'z3',num:'中閱特訓三',title:'篇章閱讀與語文運用（三）',tag:'小蔚生病、明澤作弊 + 修辭部首',cls:'uc5',
+ skills:[{id:'narr',review:0},{id:'order',review:1},{id:'rhetoric',review:2},{id:'radical',review:2}],
+ review:[
+ {t:'人物性格與段意',d:'留意人物的行動、說話和想法，用文中例子說明性格；段意可用「誰＋做甚麼＋結果」概括。'},
+ {t:'記敘文結構',d:'記敘文多有起因、經過和結果；留意轉折點和作者得到的教訓或感受。'},
+ {t:'修辭與部首',d:'比喻、擬人、排比、反問、反覆要分辨清楚；部首是字的歸類部件，例如「臉」屬「肉」部。'}
+ ],
+ questions:[
+ RMC(P_XIAOWEI,'小蔚可能患上甚麼病？',['流行性感冒','腸胃炎','中暑','貧血'],0,'媽媽說她又發高燒又嗓子疼，可能得流行性感冒。','narr'),
+ RMC(P_XIAOWEI,'為甚麼小蔚全身真的濕漉漉的？',['因為她在睡覺時出汗','因為她被大雨淋濕','因為她跳進水池游泳','因為她洗了熱水澡'],0,'文中說她睡覺時出了一身汗。','narr'),
+ RMC(P_XIAOWEI,'文中第四段主要是甚麼？',['爸爸照顧生病的小蔚的經過','媽媽發現小蔚發燒的經過','小蔚在夢中游泳的經過','小蔚康復後的想法'],0,'第四段寫爸爸搬躺椅到小蔚房間看護她。','narr'),
+ RMC(P_XIAOWEI,'以下哪個次序正確？',['媽媽發現小蔚發燒→媽媽端來雪耳蓮子湯→爸爸晚上照顧小蔚→小蔚康復了','媽媽端來雪耳蓮子湯→媽媽發現小蔚發燒→小蔚康復了→爸爸晚上照顧小蔚','爸爸晚上照顧小蔚→媽媽發現小蔚發燒→媽媽端來雪耳蓮子湯→小蔚康復了','小蔚康復了→爸爸晚上照顧小蔚→媽媽端來雪耳蓮子湯→媽媽發現小蔚發燒'],0,'先發現發燒，中午喝湯，晚上爸爸照顧，最後康復。','order'),
+ RMC(P_XIAOWEI,'小蔚是一個怎樣的人？',['孝順，想着長大後照顧父母','自私，只顧自己','懶惰，不肯做功課','膽小，不敢上學'],0,'文末她想着長大後要像父母照顧她那樣照顧他們。','narr'),
+ RMC(P_MINGZE,'文中哪一段記述了「我」發現明澤作弊的經過？',['第二段','第一段','第三段','第四段'],0,'第二段寫「我」在小測驗時看見明澤打開書本。','narr'),
+ RMC(P_MINGZE,'為甚麼「我」去教員室的步伐會變得沉重？',['因為「我」仍在猶豫','因為「我」很害怕','因為「我」前一晚沒睡好','因為「我」看見明澤在哭'],0,'「我」不知道應不應該告發明澤，心裏猶豫。','narr'),
+ RMC(P_MINGZE,'小測驗時「我」看到明澤在作甚麼？',['作弊','睡覺','畫畫','看課外書'],0,'文中說明澤偷偷打開抽屜裏的書本來看，是作弊。','narr'),
+ RMC(P_MINGZE,'以下哪個次序正確？',['老師突然要進行測驗→「我」發現明澤作弊→「我」不知道是否應該告發明澤→明澤把作弊的事告訴了老師','明澤把作弊的事告訴了老師→「我」不知道是否應該告發明澤→「我」發現明澤作弊→老師突然要進行測驗','「我」發現明澤作弊→老師突然要進行測驗→明澤把作弊的事告訴了老師→「我」不知道是否應該告發明澤','老師突然要進行測驗→明澤把作弊的事告訴了老師→「我」發現明澤作弊→「我」不知道是否應該告發明澤'],0,'測驗→發現作弊→內心掙扎→明澤主動告訴老師。','order'),
+ RMC(P_MINGZE,'明澤是一個怎樣的人？',['誠實，因為他能勇於承認錯誤','膽小，因為他不敢上學','自私，因為他只顧自己','懶惰，因為他不肯溫習'],0,'明澤主動把作弊的事告訴老師，並承認錯誤。','narr'),
+ MC('「小狗有大大的眼睛，圓圓的鼻子，長長的耳朵，很是可愛。」用了甚麼修辭手法？',['排比','比喻','擬人','反問'],0,'三個結構相似的短語排列，是排比。','rhetoric'),
+ MC('「槍聲一響，我一直跑，一直跑，終於跑到終點。」用了甚麼修辭手法？',['反覆','比喻','擬人','排比'],0,'「一直跑，一直跑」重複使用，是反覆。','rhetoric'),
+ MC('「臉」字的部首是甚麼？',['肉','手','糸','心'],0,'「臉」的部首是「肉」（月字旁）。','radical')
+ ]};
+
+// Tag the original eight units with skill ids
+var TAGS={
+ u1:['vocab','vocab','colloc','vocab','colloc','colloc','colloc','colloc','colloc','colloc'],
+ u2:['vocab','vocab','colloc','colloc','colloc','colloc','colloc','colloc','colloc','colloc','colloc','colloc'],
+ u3:['conj','conj','conj','conj','conj','conj'],
+ u4:['rewrite','rewrite','rewrite','rewrite','rewrite','rewrite','rewrite','rewrite'],
+ u5:['expand','expand','expand','expand','rhetoric','rhetoric','rhetoric','rhetoric','rhetoric'],
+ u6:['order','order','order','order','punct','punct','punct','punct'],
+ u7:['narr','narr','rhetoric','narr','narr','narr','narr','narr'],
+ u8:['practical','practical','practical','practical','practical','practical','practical','practical','practical','practical']
+};
+Object.keys(TAGS).forEach(function(k){DATA[k].questions.forEach(function(q,i){q.skill=TAGS[k][i]})});
+
+// Which review card to suggest for each skill in each unit
+var SKILL_REVIEW={
+ u1:{vocab:0,colloc:1},u2:{vocab:0,colloc:2},u3:{conj:1},u4:{rewrite:0},
+ u5:{expand:0,rhetoric:1},u6:{order:0,punct:1},u7:{narr:0,rhetoric:2},u8:{practical:0},
+ z1:{narr:0,practical:1,vocab:2,colloc:2,order:0,idiom:2},
+ z2:{narr:0,order:1,punct:2,rhetoric:2},
+ z3:{narr:0,order:1,rhetoric:2,radical:2}
+};
+Object.keys(SKILL_REVIEW).forEach(function(k){DATA[k].skillReview=SKILL_REVIEW[k]});
+
+// ===== Curated related-question bank for the weakness report =====
+var PRACTICE={
+ vocab:[
+  MC('看見祖父因病而消瘦，我們心裏都很____。',['難過','焦急','慚愧','休息'],0,'「難過」形容心裏悲傷，最符合看見親人消瘦的心情。','vocab'),
+  MC('閱讀半小時就要暫停一會兒，讓眼睛____。',['休息','難過','慚愧','面紅耳赤'],0,'「休息」指暫時停止活動，讓眼睛放鬆。','vocab'),
+  MC('家偉因一些小事而向媽媽大發脾氣，他知道錯後，____地向媽媽道歉。',['慚愧','焦急','難過','休息'],0,'「慚愧」指因做錯事而感到不安和羞愧。','vocab'),
+  MC('子勤第一次在台上朗誦詩歌，害羞得____，緊張萬分。',['面紅耳赤','哈哈大笑','難過','焦急'],0,'「面紅耳赤」形容害羞或激動時臉紅耳熱。','vocab'),
+  MC('熊貓在草地上翻筋斗，動作有趣，逗得遊人____。',['哈哈大笑','面紅耳赤','慚愧','焦急'],0,'「哈哈大笑」形容開懷大笑。','vocab'),
+  MC('工作人員在場上____秩序，所以大家才能順利進入會場。',['維持','支持','維護','堅持'],0,'「維持秩序」是固定配搭，指保持秩序。','vocab'),
+  MC('媽媽經常教導我，做人要____，不要撒謊。',['誠實','真摯','忠實','忠心'],0,'「誠實」指不說謊、言行真實。','vocab')
+ ],
+ colloc:[
+  MC('弟弟因為____窗戶玻璃而被爸爸責罵。',['打破','打掃','打開','打聽'],0,'「打破玻璃」是常見配搭。','colloc'),
+  MC('護士____地照顧病人，令他們很快就可以康復出院。',['細心','粗心','擔心','傷心'],0,'「細心照顧」指用心照料。','colloc'),
+  MC('在母親的細心照顧下，他的身體逐漸____。',['康復','健康','復原','康樂'],0,'「身體康復」是固定配搭，指恢復健康。','colloc'),
+  MC('叔叔雖然每天只睡四小時，但工作時依然____，活力十足。',['精神奕奕','垂頭喪氣','無精打采','疲累不堪'],0,'「精神奕奕」形容精神飽滿。','colloc'),
+  MC('妹妹參加了中國舞比賽，她一齣場，我們就高聲地為她____加油。',['打氣','打擊','打折','打量'],0,'「打氣」指鼓勵、加油。','colloc'),
+  MC('在鄉間的屋子前方，有一條____的小河。',['彎彎曲曲','整整齊齊','乾乾淨淨','大大小小'],0,'形容小河彎曲，用「彎彎曲曲」。','colloc'),
+  MC('姐姐花了大半天，終於把房間收拾得____。',['整整齊齊','彎彎曲曲','清清楚楚','大大小小'],0,'形容房間整理得很有條理，用「整整齊齊」。','colloc')
+ ],
+ synonym:[
+  MC('這件事說來話長，並非____可以說得清楚。',['三言兩語','長篇大論','一言不發','千言萬語'],0,'「三言兩語」指很少的幾句話。','synonym'),
+  MC('他做事往往____，雷聲大雨點小，真讓人不放心。',['虎頭蛇尾','有始有終','堅持不懈','全力以赴'],0,'「虎頭蛇尾」比喻做事有始無終。','synonym'),
+  MC('奶奶的一番話說得叔叔滿臉通紅，羞愧萬分，____。',['啞口無言','滔滔不絕','口若懸河','談笑風生'],0,'「啞口無言」指說不出話來。','synonym'),
+  MC('獵人的槍聲一響，樹上的小鳥立刻飛走，一下子就沒有影子和蹤跡了。',['無影無蹤','過眼雲煙','形單影隻','浮光掠影'],0,'「無影無蹤」指完全消失，沒有蹤跡。','synonym'),
+  MC('早就聽聞桂林的山水奇美，今日一見，果然確實很好，不是空有虛名。',['名不虛傳','名不經傳','赫赫有名','名氣大振'],0,'「名不虛傳」指流傳的名聲與實際相符。','synonym')
+ ],
+ idiom:[
+  MC('「得意忘形」的意思是甚麼？',['過於高興而失去常態','得到利益後想得到更多','做事不認真，有始無終','說不出話來'],0,'「得意忘形」指過於高興而失去常態。','idiom'),
+  MC('「啞口無言」的意思是甚麼？',['說不出話來','三兩句話就說完','過於高興而失去常態','做事不認真'],0,'「啞口無言」指說不出話來。','idiom'),
+  MC('「虎頭蛇尾」的意思是甚麼？',['做事不認真，有始無終','做事十分認真','說話有條理','得到很多利益'],0,'「虎頭蛇尾」比喻做事有始無終。','idiom'),
+  MC('「三言兩語」的意思是甚麼？',['三兩句話就說完了','說不出話來','長篇大論','輕聲細語'],0,'「三言兩語」指很少的幾句話。','idiom')
+ ],
+ conj:[
+  MC('小傑雖然身材矮小，____彈跳力卻比普通人高。',['但是','因為','所以','而且'],0,'前後意思相反，用「雖然……但是……」。','conj'),
+  MC('工作不但可以賺錢，____可以表現個人才能。',['而且','但是','因為','所以'],0,'「不但……而且……」表示遞進。','conj'),
+  MC('蝙蝠擁有一雙翅膀，____牠不屬於鳥類。',['可是','所以','因為','而且'],0,'前後意思相反，用「可是」表示轉折。','conj'),
+  MC('吸煙不僅有損健康，____會污染環境。',['還','但是','因為','所以'],0,'「不僅……還……」表示遞進。','conj')
+ ],
+ rewrite:[
+  MC('原句：球賽已經結束了。觀眾興奮地呼喊，不願離開。以下哪句改寫正確？',['球賽已經結束了，觀眾興奮地呼喊，卻不願離開。','球賽已經結束了，觀眾興奮地呼喊，因為不願離開。','雖然球賽已經結束了，觀眾興奮地呼喊，不願離開。','球賽不但已經結束了，觀眾興奮地呼喊，還不願離開。'],0,'前後意思相反，用「卻」表示轉折。','rewrite'),
+  MC('原句：這篇文章看似簡單。揭示了深刻的道理。以下哪句改寫正確？',['這篇文章看似簡單，卻揭示了深刻的道理。','這篇文章看似簡單，因為揭示了深刻的道理。','雖然這篇文章看似簡單，揭示了深刻的道理。','這篇文章不但看似簡單，揭示了深刻的道理。'],0,'用「卻」連接，表示看似簡單其實道理深刻。','rewrite'),
+  MC('原句：李老師告訴小強，他的作品贏得了學校油畫比賽的冠軍。（改寫成直述句）',['李老師告訴小強：「你的作品贏得了學校油畫比賽的冠軍。」','李老師告訴小強：「他的作品贏得了學校油畫比賽的冠軍。」','李老師告訴小強，你的作品贏得了學校油畫比賽的冠軍。','李老師說小強：「你的作品贏得了學校油畫比賽的冠軍。」'],0,'直述句要直接引用說話內容，並把「他的」改成「你的」。','rewrite'),
+  MC('原句：弟弟生病了。弟弟不肯吃藥。以下哪句改寫正確？',['雖然弟弟生病了，但是他不肯吃藥。','弟弟不但生病了，而且不肯吃藥。','因為弟弟生病了，所以他不肯吃藥。','要是弟弟生病了，他就不肯吃藥。'],0,'前後意思相反，用「雖然……但是……」。','rewrite')
+ ],
+ expand:[
+  MC('擴張句子：我的錢包不見了。（中午時）（在車上）以下哪句最通順？',['中午時，我的錢包在車上不見了。','我的錢包在中午時不見了在車上。','中午時，我在車上不見了我的錢包。','我的錢包不見了中午時在車上。'],0,'時間「中午時」和地點「在車上」要放在適當位置。','expand'),
+  MC('擴張句子：我們在吃牛排。（晚上時）（在餐廳）（味道真好）以下哪句最通順？',['晚上時，我們在餐廳吃牛排，味道真好。','我們在吃牛排晚上時在餐廳味道真好。','晚上時，我們吃在餐廳牛排味道真好。','我們在餐廳晚上時吃牛排味道真好。'],0,'先寫時間，再寫地點和事情，最後補充感受。','expand'),
+  MC('擴張句子：醫護人員正在安慰傷者。（在醫院）（哭泣的）以下哪句最通順？',['醫護人員在醫院正安慰哭泣的傷者。','醫護人員正安慰在醫院哭泣的傷者。','哭泣的醫護人員在醫院正安慰傷者。','醫護人員在醫院哭泣的正安慰傷者。'],0,'「在醫院」修飾安慰的地點，「哭泣的」修飾傷者。','expand')
+ ],
+ rhetoric:[
+  MC('「小狗有大大的眼睛，圓圓的鼻子，長長的耳朵，很是可愛。」用了甚麼修辭手法？',['排比','比喻','擬人','反問'],0,'三個結構相似的短語排列，是排比。','rhetoric'),
+  MC('「專心上課難道不是學生的本份嗎？」用了甚麼修辭手法？',['反問','排比','擬人','反覆'],0,'用疑問句表達肯定意思，是反問。','rhetoric'),
+  MC('「槍聲一響，我一直跑，一直跑，終於跑到終點。」用了甚麼修辭手法？',['反覆','比喻','擬人','排比'],0,'「一直跑，一直跑」重複使用，是反覆。','rhetoric'),
+  MC('「小黃菊忍不住地朝眾人打招呼。」用了甚麼修辭手法？',['擬人','比喻','排比','反問'],0,'把小黃菊當作人會打招呼，是擬人。','rhetoric')
+ ],
+ order:[
+  MC('排句成段：A. 後來，一位年輕的叔叔也上來一起幫忙推車。B. 在我們的努力下，車很快被推到坡頂了，老婆婆很感激我們的幫助。C. 早上，我和媽媽一起走路去附近商場購物。D. 當我們走到商場附近的一個斜坡時，我發現一個老婆婆正吃力地推着一車紙皮上坡。E. 我和媽媽趕緊跑上去幫忙。',['C→D→E→A→B','C→D→A→E→B','D→C→E→A→B','C→E→D→A→B'],0,'先寫時間和地點，再看見老婆婆，接着幫忙，最後推到坡頂。','order'),
+  MC('排句成段：A. 為了方便，我沒有拿雨傘就出門了。B. 結果，我才到車站一會兒，天就嘩啦嘩啦地下起大雨。C. 出門前，媽媽叮囑我，一定要記得拿雨傘。D. 這時候，媽媽撐着雨傘走到車站，一邊埋怨我不帶雨傘，一邊趕緊給我擦身上的雨水。E. 早上上學的時候，天有點暗，似乎要下雨了。',['E→C→A→B→D','E→A→C→B→D','C→E→A→B→D','E→C→B→A→D'],0,'天暗→媽媽叮囑→沒帶傘→下大雨→媽媽送傘。','order'),
+  MC('排句成段：A. 媽媽把石頭堆起。B. 大力象一家幫豬爺爺起房子。C. 弟弟建議蓋草屋。D. 姐姐在外牆塗上油漆。',['C→A→D→B','C→D→A→B','A→C→D→B','C→A→B→D'],0,'先討論建屋，再分工建屋，最後幫助豬爺爺。','order')
+ ],
+ punct:[
+  MC('以下哪句標點正確？',['聽！這輕快悅耳的音樂是從哪裏傳來的呀？','聽，這輕快悅耳的音樂是從哪裏傳來的呀。','聽！這輕快悅耳的音樂是從哪裏傳來的呀。','聽，這輕快悅耳的音樂是從哪裏傳來的呀？'],0,'感嘆用感嘆號，疑問用問號。','punct'),
+  MC('以下哪句標點正確？',['甚麼是噪音？噪音是指嘈雜、刺耳的聲音。','甚麼是噪音，噪音是指嘈雜、刺耳的聲音？','甚麼是噪音？噪音是指嘈雜，刺耳的聲音。','甚麼是噪音？噪音是指嘈雜、刺耳的聲音？'],0,'疑問句用問號；並列詞語用頓號；句子完結用句號。','punct'),
+  MC('以下哪句標點正確？',['老師問：「你們覺得故事的主角誠實嗎？」','老師問「你們覺得故事的主角誠實嗎？」','老師問：你們覺得故事的主角誠實嗎？','老師問：「你們覺得故事的主角誠實嗎？'],0,'說話前用冒號，說話內容用引號包着，最後用問號和引號。','punct')
+ ],
+ narr:[
+  RMC(P_OCEAN,'這篇文章的體裁是甚麼？',['記敘文','說明文','實用文','詩歌'],0,'全文記述一家人遊覽海洋公園的經過，是記敘文。','narr'),
+  RMC(P_OCEAN,'作者在海洋公園首先到哪裏遊玩？',['兒童王國','海洋劇場','山上機動城','海洋館'],0,'文中說購票後先前往「兒童王國」。','narr'),
+  RMC(P_OCEAN,'為甚麼「我們」要到看台找個好位置坐下？',['因為海洋劇場表演快要開始','因為看台有冷氣','因為媽媽想看風景','因為爸爸要拍照'],0,'文中說直到「海洋劇場」表演快開始，才到看台找好位置。','narr'),
+  RMC(P_MARIA,'第二段主要是描述甚麼？',['瑪利亞會做的事情','瑪利亞身體的缺陷','瑪利亞奪得金牌的時刻','瑪利亞成為演唱家的經過'],0,'第二段列舉瑪利亞做到的各種事情。','narr'),
+  RMC(P_MARIA,'下列哪一項不是瑪利亞值得我們學習的地方？',['她打破了游泳世界紀錄','她沒有因失去雙臂而自卑','她努力學習每一件事情','她雖然殘缺卻沒有放棄'],0,'打破世界紀錄是成就，不是值得學習的態度；其餘三項都是她的態度。','narr'),
+  RMC(P_LAM,'林伯在甚麼時候開始工作？',['七時前','七時半','八時','八時半'],0,'「我」七時到校時，林伯已比他更早到達，所以是七時前。','narr'),
+  RMC(P_LAM,'為甚麼林伯的衣服會被汗水浸濕？',['因為他的工作很辛苦','因為他被人捉弄了','因為他不小心弄濕了','因為他不會修剪樹葉'],0,'文中說他站在梯子上修剪樹葉，衣服被汗水浸濕。','narr'),
+  RMC(P_XIAOWEI,'文中第四段主要是甚麼？',['爸爸照顧生病的小蔚的經過','媽媽發現小蔚發燒的經過','小蔚在夢中游泳的經過','小蔚康復後的想法'],0,'第四段寫爸爸搬躺椅到小蔚房間看護她。','narr'),
+  RMC(P_ELEPHANT,'下列哪一項是第二段的內容？',['記述大力象一家討論用甚麼材料蓋房子的經過','說明大力象一家蓋房子的原因','解釋大力象一家召開家庭會議的原因','記述大力象一家搬家的經過'],0,'第二段寫一家人討論用草、木還是石頭蓋房子。','narr'),
+  RMC(P_BIRD,'為甚麼「我」心裏樂透了？',['因為媽媽抽空陪伴「我」','因為「我」可以到海洋公園遊玩','因為「我」能夠和動物見面','因為「我」收到生日禮物'],0,'文中說媽媽平日工作繁重，今天竟然抽空陪伴，所以「我」樂透了。','narr'),
+  RMC(P_MINGZE,'文中哪一段記述了「我」發現明澤作弊的經過？',['第二段','第一段','第三段','第四段'],0,'第二段寫「我」在小測驗時看見明澤打開書本。','narr')
+ ],
+ practical:[
+  RMC(P_CARD,'這是一張甚麼卡？',['邀請卡','賀卡','感謝卡','慰問卡'],0,'卡中邀請表哥到場看比賽，是邀請卡。','practical'),
+  RMC(P_CARD,'比賽在哪裏舉行？',['協和公園溜冰場','楊和公園溜冰場','香港書展','海洋公園'],0,'卡中寫地點：協和公園溜冰場。','practical'),
+  RMC(P_CARD,'發卡人寫這張卡的目的是甚麼？',['邀請表哥觀看花式溜冰比賽','感謝表哥為自己挑選圖書','邀請表哥一起探望祖父','約表哥一起逛書店'],0,'卡中說想邀請表哥到場為自己打氣，觀看花式溜冰比賽。','practical'),
+  RMC(P_CARD,'比賽在哪一天舉行？',['四月二十一日','四月十四日','二月十四日','五月一日'],0,'卡中寫日期：四月二十一日（星期六）。','practical'),
+  RMC(P_CARD,'發卡人是誰？',['瑞民','小明','表哥','外婆'],0,'卡末的署名是瑞民。','practical')
+ ],
+ radical:[
+  MC('「把」字的部首是甚麼？',['手','糸','肉','石'],0,'「把」的部首是「手」（提手旁）。','radical'),
+  MC('「紅」字的部首是甚麼？',['糸','手','肉','石'],0,'「紅」的部首是「糸」（絲字旁）。','radical'),
+  MC('「臉」字的部首是甚麼？',['肉','手','糸','心'],0,'「臉」的部首是「肉」（月字旁）。','radical'),
+  MC('「快」字的部首是甚麼？',['心','手','糸','肉'],0,'「快」的部首是「心」（豎心旁）。','radical')
+ ],
+ sentence:[
+  MC('運用「不但……還……」造句，以下哪句最通順？',['姐姐不但喜歡吃蘋果，還喜歡吃梨。','姐姐不但喜歡吃蘋果，喜歡吃梨。','姐姐喜歡吃蘋果，不但還喜歡吃梨。','不但姐姐喜歡吃蘋果，還喜歡吃梨。'],0,'「不但……還……」要放在適當位置，兩個分句都要完整。','sentence'),
+  MC('運用「一邊……一邊……」造句，以下哪句最通順？',['爺爺一邊喝茶，一邊看報紙。','爺爺一邊喝茶，看報紙一邊。','一邊爺爺喝茶，一邊看報紙。','爺爺喝茶一邊，一邊看報紙。'],0,'「一邊……一邊……」連接兩個同時進行的動作。','sentence'),
+  MC('運用「有的……有的……還有……」造句，以下哪句最通順？',['沙灘上有很多人，有的在曬太陽，有的在游泳，還有的在堆沙堡。','沙灘上有很多人，有的在曬太陽，游泳，還有的在堆沙堡。','沙灘上有很多人，有的在曬太陽，有的在游泳，還的在堆沙堡。','沙灘上有很多人，有的在曬太陽，還有在游泳，有的在堆沙堡。'],0,'三項並列要用「有的……有的……還有……」清楚排列。','sentence'),
+  MC('運用「……像……」造句，以下哪句最通順？',['天上的彎月像香蕉。','天上的彎月像香蕉一樣彎。','天上的彎月像一根香蕉彎彎的。','天上的彎月像香蕉彎。'],0,'「像」後面要接一個完整、通順的比喻。','sentence')
+ ]
 };
 
 var PAPERS={};
@@ -559,6 +812,73 @@ sections:[
  {q:'下列哪一項是正確的呈交作品方法？',opts:['親身遞交','傳真遞交','電郵遞交','學校轉交'],ans:2,explain:'海報列出電郵和郵寄兩種方法。'},
  {q:'哪一天可以知道比賽的結果？',opts:['1月10日','2月10日','2月13日','2月14日'],ans:3,explain:'海報寫宣佈得獎名單：2月14日。'},
  {q:'下列哪一項符合海報的內容？',opts:['每名亞軍得獎者可獲證書及六百元書券。','主辦機構不會發還參賽作品給參賽者。','參賽者可提交多於一份作品。','參賽者須在2月14日前遞交作品。'],ans:1,explain:'海報寫所有參賽作品不會發還。'}
+ ]}
+]};
+
+PAPERS.D={
+id:'paperD',code:'D',cls:'pd',title:'第二段考中閱特訓卷 D',tag:'中閱補習題',
+sub:'小三中文科 · 中閱特訓 · 100分 · 建議 50 分鐘',total:100,
+note:'根據中閱補習題改編，作為第二段考閱讀與語文運用練習。全部答案點選作答。',
+sections:[
+{type:'wordbank',label:'一',title:'供詞填充',per:2,
+ bank:['感激','疲倦','精神奕奕','稱讚','擔心'],
+ items:[
+  {q:'弟弟得到表姐的幫助後，____地向她道謝。',ans:'感激'},
+  {q:'吃過飯後，我上了一下午的課，感到十分____，只想快點回家休息。',ans:'疲倦'},
+  {q:'叔叔雖然每天只睡四小時，但工作時依然____，活力十足。',ans:'精神奕奕'},
+  {q:'爺爺一面讀着我寫的文章，一面____我寫得好。',ans:'稱讚'},
+  {q:'遇到困難時，我們一定要向父母傾訴，免得他們____。',ans:'擔心'}
+ ]},
+{type:'mc',label:'二',title:'詞語及成語運用',per:2,items:[
+ {q:'工作人員在場上____秩序，所以大家才能順利進入會場。',opts:['維持','支持','維護','堅持'],ans:0,explain:'「維持秩序」是固定配搭，指保持秩序。'},
+ {q:'媽媽經常教導我，做人要____，不要撒謊。',opts:['誠實','真摯','忠實','忠心'],ans:0,explain:'「誠實」指不說謊、言行真實。'},
+ {q:'「虎頭蛇尾」的意思是甚麼？',opts:['做事不認真，有始無終','做事十分認真','說話有條理','得到很多利益'],ans:0,explain:'「虎頭蛇尾」比喻做事有始無終。'},
+ {q:'獵人的槍聲一響，樹上的小鳥立刻飛走，一下子就沒有影子和蹤跡了。',opts:['無影無蹤','過眼雲煙','形單影隻','浮光掠影'],ans:0,explain:'「無影無蹤」指完全消失，沒有蹤跡。'},
+ {q:'早就聽聞桂林的山水奇美，今日一見，果然確實很好，不是空有虛名。',opts:['名不虛傳','名不經傳','赫赫有名','名氣大振'],ans:0,explain:'「名不虛傳」指流傳的名聲與實際相符。'}
+ ]},
+{type:'sentence',label:'三',title:'重組句子',per:5,intro:'把下列字詞組成意思通順的句子。',items:[
+ {words:['為了','學好','普通話','，','我','每天','練習','朗讀','。'],answers:[[0,1,2,3,4,5,6,7,8]],explain:'為了學好普通話，我每天練習朗讀。'},
+ {words:['首先','醫生','為','病人','檢查','，','然後','再','提出','治療','方案','。'],answers:[[0,1,2,3,4,5,6,7,8,9,10,11]],explain:'首先醫生為病人檢查，然後再提出治療方案。'}
+ ]},
+{type:'mc',label:'四',title:'改寫及擴寫句子',per:2,items:[
+ {q:'原句：球賽已經結束了。觀眾興奮地呼喊，不願離開。以下哪句改寫正確？',opts:['球賽已經結束了，觀眾興奮地呼喊，卻不願離開。','球賽已經結束了，觀眾興奮地呼喊，因為不願離開。','雖然球賽已經結束了，觀眾興奮地呼喊，不願離開。','球賽不但已經結束了，觀眾興奮地呼喊，還不願離開。'],ans:0,explain:'前後意思相反，用「卻」表示轉折。'},
+ {q:'原句：這篇文章看似簡單。揭示了深刻的道理。以下哪句改寫正確？',opts:['這篇文章看似簡單，卻揭示了深刻的道理。','這篇文章看似簡單，因為揭示了深刻的道理。','雖然這篇文章看似簡單，揭示了深刻的道理。','這篇文章不但看似簡單，揭示了深刻的道理。'],ans:0,explain:'用「卻」連接，表示看似簡單其實道理深刻。'},
+ {q:'原句：李老師告訴小強，他的作品贏得了學校油畫比賽的冠軍。（改寫成直述句）',opts:['李老師告訴小強：「你的作品贏得了學校油畫比賽的冠軍。」','李老師告訴小強：「他的作品贏得了學校油畫比賽的冠軍。」','李老師告訴小強，你的作品贏得了學校油畫比賽的冠軍。','李老師說小強：「你的作品贏得了學校油畫比賽的冠軍。」'],ans:0,explain:'直述句要直接引用說話內容，並把「他的」改成「你的」。'},
+ {q:'擴張句子：我的錢包不見了。（中午時）（在車上）以下哪句最通順？',opts:['中午時，我的錢包在車上不見了。','我的錢包在中午時不見了在車上。','中午時，我在車上不見了我的錢包。','我的錢包不見了中午時在車上。'],ans:0,explain:'時間「中午時」和地點「在車上」要放在適當位置。'},
+ {q:'擴張句子：我們在吃牛排。（晚上時）（在餐廳）（味道真好）以下哪句最通順？',opts:['晚上時，我們在餐廳吃牛排，味道真好。','我們在吃牛排晚上時在餐廳味道真好。','晚上時，我們吃在餐廳牛排味道真好。','我們在餐廳晚上時吃牛排味道真好。'],ans:0,explain:'先寫時間，再寫地點和事情，最後補充感受。'}
+ ]},
+{type:'order',label:'五',title:'排句成段',marks:8,intro:'把下列句子排成意思通順的段落。（全對才給分）',
+ items:['為了方便，我沒有拿雨傘就出門了。','結果，我才到車站一會兒，天就嘩啦嘩啦地下起大雨。車還沒來，又沒地方避雨，我可着急了。','出門前，媽媽叮囑我，一定要記得拿雨傘。','這時候，媽媽撐着雨傘走到車站，一邊埋怨我不帶雨傘，一邊趕緊給我擦身上的雨水。','早上上學的時候，天有點暗，似乎要下雨了。'],answer:[4,2,0,1,3]},
+{type:'punctuation',label:'六',title:'標點符號',per:1,intro:'把適當的標點符號填在空格內。',items:[
+ {text:'聽{0}這輕快悅耳的音樂是從哪裏傳來的呀{1}',answer:{0:'！',1:'？'}},
+ {text:'甚麼是噪音{0}噪音是指嘈雜{1}刺耳的聲音{2}',answer:{0:'？',1:'、',2:'。'}},
+ {text:'老師問{0}「你們覺得故事的主角誠實嗎{1}」',answer:{0:'：',1:'？'}},
+ {text:'古老師有一本叫{0}五塊曲奇餅{1}的故事書{2}',answer:{0:'《',1:'》',2:'。'}}
+ ]},
+{type:'mc',label:'七',title:'閱讀理解（一）記敘文',per:2,passage:P_XIAOWEI,items:[
+ {q:'小蔚一早起來覺得怎樣？',opts:['全身乏力，喉嚨疼','精神奕奕，聲音響亮','肚子餓，想吃東西','頭暈，想上學'],ans:0,explain:'文中說她覺得全身乏力，喉嚨像被火燒似的疼。'},
+ {q:'媽媽發現小蔚發高燒後，說了甚麼？',opts:['她可能得流行性感冒，要在家休息','她只是太累，睡一覺就好','她要立即上學','她要多喝水，繼續做功課'],ans:0,explain:'媽媽說又發高燒又嗓子疼，可能得流行性感冒，要在家休息。'},
+ {q:'小蔚在夢中發現自己泡在甚麼地方？',opts:['一個冰涼的水池','一個熱水浴缸','學校的泳池','海洋公園'],ans:0,explain:'文中說她夢見自己泡在一個冰涼的水池裏。'},
+ {q:'為甚麼小蔚全身濕漉漉的？',opts:['因為她睡覺時出汗','因為她被大雨淋濕','因為她跳進水池游泳','因為她洗了熱水澡'],ans:0,explain:'文中說她睡覺的時候出了一身的汗。'},
+ {q:'媽媽怎樣幫小蔚擦身？',opts:['用溫水搓過的毛巾','用冰冷的濕毛巾','用紙巾','用熱水淋身'],ans:0,explain:'媽媽拿出在溫水裏搓過的毛巾，溫柔地幫她擦身。'},
+ {q:'中午媽媽端來甚麼給小蔚吃？',opts:['雪耳蓮子湯','白粥','漢堡包','水果沙律'],ans:0,explain:'媽媽把準備好的雪耳蓮子湯端了過來。'},
+ {q:'小蔚為甚麼一下子吃了兩大碗？',opts:['因為雪耳開胃又容易下嚥','因為她非常肚餓，沒有其他食物','因為媽媽命令她吃','因為她想快點康復上學'],ans:0,explain:'文中說雪耳既開胃，又容易下嚥。'},
+ {q:'晚上誰照顧小蔚？',opts:['爸爸','媽媽','姐姐','老師'],ans:0,explain:'晚上爸爸下班回來，把躺椅搬到小蔚房間看護她。'},
+ {q:'文中第四段主要是甚麼？',opts:['爸爸照顧生病的小蔚的經過','媽媽發現小蔚發燒的經過','小蔚在夢中游泳的經過','小蔚康復後的想法'],ans:0,explain:'第四段寫爸爸搬躺椅到小蔚房間看護她。'},
+ {q:'以下哪項描述是正確的？',opts:['小蔚決定長大後好好照顧父母','小蔚不用吃藥就康復了','小蔚需要很長時間才康復','媽媽為小蔚洗了一個熱水澡'],ans:0,explain:'文末小蔚想着長大後要像父母照顧她那樣照顧他們。'},
+ {q:'小蔚是一個怎樣的人？',opts:['孝順','自私','懶惰','膽小'],ans:0,explain:'她想着長大後照顧父母，可見她孝順。'}
+ ]},
+{type:'mc',label:'八',title:'閱讀理解（二）實用文',per:2,passage:P_CARD,items:[
+ {q:'這是一張甚麼卡？',opts:['邀請卡','賀卡','感謝卡','慰問卡'],ans:0,explain:'卡中邀請表哥到場看比賽，是邀請卡。'},
+ {q:'發卡人是誰？',opts:['瑞民','小明','表哥','外婆'],ans:0,explain:'卡末的署名是瑞民。'},
+ {q:'收卡人是誰？',opts:['小明表哥','瑞民','外祖父','教練'],ans:0,explain:'卡的上款是「親愛的小明表哥」。'},
+ {q:'比賽名稱是甚麼？',opts:['香港小學生花式溜冰比賽','香港小學生書法比賽','香港小學生舞蹈比賽','香港小學生游泳比賽'],ans:0,explain:'卡中寫「香港小學生花式溜冰比賽」。'},
+ {q:'比賽在哪一天舉行？',opts:['四月二十一日','四月十四日','二月十四日','五月一日'],ans:0,explain:'卡中寫日期：四月二十一日（星期六）。'},
+ {q:'比賽在甚麼時間舉行？',opts:['下午二時','上午九時','下午三時','晚上七時'],ans:0,explain:'卡中寫時間：下午二時。'},
+ {q:'比賽在哪裏舉行？',opts:['協和公園溜冰場','楊和公園溜冰場','香港書展','海洋公園'],ans:0,explain:'卡中寫地點：協和公園溜冰場。'},
+ {q:'發卡人寫這張卡的目的是甚麼？',opts:['邀請表哥觀看花式溜冰比賽','感謝表哥為自己挑選圖書','邀請表哥一起探望祖父','約表哥一起逛書店'],ans:0,explain:'卡中說想邀請表哥到場為自己打氣。'},
+ {q:'比賽後，發卡人想和表哥做甚麼？',opts:['逛書局，挑選長篇小說','到海洋公園遊玩','到溜冰場練習','回家做功課'],ans:0,explain:'卡中說比賽後想一起逛書局，挑選長篇小說。'},
+ {q:'以下哪項不是卡中提到的活動？',opts:['到海洋公園遊玩','觀看花式溜冰比賽','逛書局','探望外祖父母'],ans:0,explain:'卡中沒有提到到海洋公園遊玩。'}
  ]}
 ]};
 
@@ -777,7 +1097,7 @@ sections:[
 
 
 // STATE
-var S={mode:'single',cur:null,rq:[],ri:0,pts:[0,0],turn:0,stars:{},sound:true,names:['爸爸','孩子']};
+var S={mode:'single',cur:null,rq:[],ri:0,pts:[0,0],turn:0,stars:{},sound:true,names:['爸爸','孩子'],log:[[],[]],report:null,pr:null,reviewFromReport:false};
 var LS_KEY='gs_p3_v1';
 function loadProgress(){try{var d=localStorage.getItem(LS_KEY);if(d)S.stars=JSON.parse(d)}catch(e){}}
 function saveProgress(){try{localStorage.setItem(LS_KEY,JSON.stringify(S.stars))}catch(e){}}
@@ -800,6 +1120,7 @@ function showScreen(id){document.querySelectorAll('.screen').forEach(function(s)
 
 function goHome(){
   S.cur=null;S.rq=[];S.ri=0;S.pts=[0,0];S.turn=0;E=null;
+  S.log=[[],[]];S.report=null;S.pr=null;S.reviewFromReport=false;
   document.getElementById('tbTitle').textContent='小三中文科學習遊戲';
   showScreen('home');renderHome();updateScoreline()}
 
@@ -818,7 +1139,7 @@ function quickName(which,name){
   var el=document.getElementById('name'+which);
   if(el){el.value=name;saveNames();}
 }
-function maxStars(){return 20}
+function maxStars(){return 26}
 function paperStarsHTML(pid){
   var got=S.stars[pid]||0;var h='';
   for(var i=0;i<3;i++)h+='<span class="'+(i<got?'got':'off')+'">★</span>';
@@ -853,8 +1174,9 @@ function renderPaperGrid(elId,keys){
   pg.innerHTML=ph;
 }
 function renderHome(){
-  renderUnitGrid('newUnitGrid',['u1','u2','u3','u4','u5','u6','u7','u8','quiz']);
-  renderPaperGrid('newPaperGrid',['C']);
+  renderUnitGrid('newUnitGrid',MAIN_UNIT_KEYS.concat(['quiz']));
+  renderUnitGrid('zhongyueUnitGrid',ZHONGYUE_KEYS);
+  renderPaperGrid('newPaperGrid',['C','D']);
   renderPaperGrid('paperGrid',['A','B']);
   document.getElementById('totalStars').textContent=totalStars();
   document.getElementById('maxStars').textContent=maxStars();
@@ -865,8 +1187,8 @@ function enterUnit(k){
   if(k==='quiz'){
     // Build quiz from random questions across all units
     var pool=[];
-    ['u1','u2','u3','u4','u5','u6','u7','u8'].forEach(function(uk){
-      DATA[uk].questions.forEach(function(q){pool.push(q)});
+    UNIT_KEYS.forEach(function(uk){
+      DATA[uk].questions.forEach(function(q){q._src=uk;pool.push(q)});
     });
     shuffle(pool);
     DATA.quiz.questions=pool.slice(0,20);
@@ -876,8 +1198,24 @@ function enterUnit(k){
 
 // REVIEW
 var revIdx=0;
+function setReviewNext(fromReport){
+  var b=document.getElementById('reviewNextBtn');if(!b)return;
+  if(fromReport){b.textContent='返回學習報告';b.onclick=returnToResult;}
+  else{b.textContent='開始答題！';b.onclick=startRounds;}
+}
 function showReview(){
-  revIdx=0;showScreen('review');renderFlash();
+  S.reviewFromReport=false;revIdx=0;
+  setReviewNext(false);showScreen('review');renderFlash();
+}
+function showReviewCard(idx){
+  var u=DATA[S.cur];if(!u||!u.review||!u.review[idx])return;
+  S.reviewFromReport=true;revIdx=idx;
+  setReviewNext(true);showScreen('review');renderFlash();
+}
+function returnToResult(){
+  S.reviewFromReport=false;
+  setReviewNext(false);
+  showScreen('result');
 }
 function renderFlash(){
   var u=DATA[S.cur];var r=u.review;
@@ -895,7 +1233,7 @@ function revNav(d){
 function startRounds(){
   var u=DATA[S.cur];
   S.rq=u.questions.slice();shuffle(S.rq);S.rq.forEach(shuffleChoice);
-  S.ri=0;S.pts=[0,0];S.turn=0;
+  S.ri=0;S.pts=[0,0];S.turn=0;S.log=[[],[]];S.report=null;S.pr=null;
   showScreen('quiz');renderQ();
 }
 
@@ -935,6 +1273,12 @@ function renderQ(){
   sc.innerHTML=h;
 }
 
+function logQuestion(q,type,chosen,correct){
+  var ans=Object.prototype.toString.call(q.ans)==='[object Array]'?q.ans.slice():q.ans;
+  var ch=Object.prototype.toString.call(chosen)==='[object Array]'?chosen.slice():chosen;
+  S.log[S.turn].push({q:q.q,type:type,skill:q.skill||'',explain:q.explain||'',passage:q.passage||'',src:q._src||'',opts:(q.opts||[]).slice(),ans:ans,chosen:ch,correct:correct});
+}
+
 function ansMC(el,idx,ans){
   if(el.classList.contains('correct')||el.classList.contains('wrong'))return;
   document.querySelectorAll('.opt').forEach(function(o){o.disabled=true});
@@ -943,6 +1287,7 @@ function ansMC(el,idx,ans){
     el.classList.add('wrong');sndWrong();
     document.querySelectorAll('.opt')[ans].classList.add('correct');
   }
+  logQuestion(S.rq[S.ri],'mc',idx,correct);
   showFB(correct,S.rq[S.ri].explain);
 }
 
@@ -954,6 +1299,7 @@ function ansTF(el,val,ans){
     el.classList.add('wrong');sndWrong();
     document.querySelectorAll('.opt').forEach(function(o){if((o.dataset.v==='true')===(ans===true))o.classList.add('correct')});
   }
+  logQuestion(S.rq[S.ri],'tf',val,correct);
   showFB(correct,S.rq[S.ri].explain);
 }
 
@@ -976,6 +1322,7 @@ function ansMulti(){
   });
   var sub=document.getElementById('multiSubmit');if(sub)sub.style.display='none';
   if(correct){S.pts[S.turn]++;sndCorrect();}else{sndWrong();}
+  logQuestion(q,'multi',S.multiSel,correct);
   showFB(correct,(correct?'':'正確答案：'+q.ans.map(function(i){return q.opts[i]}).join('、')+'。')+(q.explain||''));
 }
 
@@ -1000,7 +1347,97 @@ function updateScoreline(){
   }else{sl.innerHTML=''}
 }
 
-// RESULT
+// RESULT + SUMMARY ENHANCEMENT
+function analyserIndex(){return S.mode==='two'?1:0}
+function currentLog(){return S.log[analyserIndex()]||[]}
+function skillName(id){return (SKILLS[id]&&SKILLS[id].name)||'其他能力'}
+function uniqueSkillIds(entries){
+  var ids=[];entries.forEach(function(e){if(e.skill&&ids.indexOf(e.skill)<0)ids.push(e.skill)});return ids;
+}
+function statsForSkills(ids,entries){
+  var out=[];
+  ids.forEach(function(id){
+    var qs=entries.filter(function(e){return e.skill===id});
+    if(!qs.length)return;
+    var ok=qs.filter(function(e){return e.correct}).length;
+    out.push({id:id,name:skillName(id),ok:ok,total:qs.length,pct:Math.round(ok/qs.length*100)});
+  });
+  return out;
+}
+function answerText(e){
+  if(e.type==='mc'){return (e.chosen!==undefined&&e.chosen!==null&&e.opts[e.chosen]!=null)?('ABCD'.charAt(e.chosen)+'. '+e.opts[e.chosen]):'未作答'}
+  if(e.type==='tf'){return e.chosen===true?'對':e.chosen===false?'錯':'未作答'}
+  if(e.type==='multi'){return (e.chosen&&e.chosen.length)?e.chosen.map(function(i){return e.opts[i]}).join('、'):'未作答'}
+  return '未作答';
+}
+function correctText(e){
+  if(e.type==='tf')return e.ans?'對':'錯';
+  if(e.type==='multi')return e.ans.map(function(i){return e.opts[i]}).join('、');
+  return e.opts[e.ans]!=null?('ABCD'.charAt(e.ans)+'. '+e.opts[e.ans]):'';
+}
+function wrongItemHTML(e,showSrc){
+  var h='<div class="wrong-item"><b>'+esc(e.q)+'</b>';
+  if(showSrc&&e.src&&DATA[e.src])h+='<span class="tag" style="margin-left:6px">'+esc(DATA[e.src].title)+'</span>';
+  h+='<br>你的答案：'+esc(answerText(e));
+  h+='<br>正確答案：'+esc(correctText(e));
+  if(e.explain)h+='<br>'+esc(e.explain);
+  if(e.passage)h+='<details class="review-tip"><summary>查看文章</summary><div>'+esc(e.passage)+'</div></details>';
+  return h+'</div>';
+}
+function buildReportData(){
+  var entries=currentLog();
+  var u=DATA[S.cur]||{};
+  var isQuiz=S.cur==='quiz';
+  var ids=isQuiz?uniqueSkillIds(entries):(u.skills?u.skills.map(function(s){return s.id}):uniqueSkillIds(entries));
+  var stats=statsForSkills(ids,entries);
+  var weak=stats.filter(function(s){return s.ok<s.total});
+  var wrongs=entries.filter(function(e){return !e.correct});
+  S.report={unitKey:S.cur,isQuiz:isQuiz,stats:stats,weak:weak,wrongs:wrongs};
+  return S.report;
+}
+function firstWeakReview(){
+  var u=DATA[S.cur];if(!u||!S.report)return null;
+  for(var i=0;i<S.report.weak.length;i++){
+    var idx=u.skillReview&&u.skillReview[S.report.weak[i].id];
+    if(idx!==undefined&&u.review&&u.review[idx])return idx;
+  }
+  return null;
+}
+function reportHTML(){
+  if(!S.report)buildReportData();
+  var rep=S.report,u=DATA[S.cur]||{};
+  var h='<div class="report"><h3>📊 學習報告'+(S.mode==='two'?'（'+esc(S.names[analyserIndex()])+'）':'')+'</h3>';
+  if(u.review&&u.review.length)h+='<div class="rep-sub">本課重點：'+u.review.map(function(r){return esc(r.t)}).join('、')+'</div>';
+  h+='<h3>能力表現</h3>';
+  rep.stats.forEach(function(s){
+    var pill=s.ok===s.total?'<span class="skill-pill">'+s.ok+' / '+s.total+'　已掌握</span>':'<span class="skill-pill weak">'+s.ok+' / '+s.total+'　要加強</span>';
+    h+='<div class="skill-row"><span class="skill-name">'+esc(s.name)+'</span>'+pill+'</div>';
+  });
+  if(rep.weak.length){
+    h+='<div class="weak-chips">'+rep.weak.map(function(s){return '<span class="weak-chip">'+esc(s.name)+'</span>'}).join('')+'</div>';
+    h+='<div class="advice"><b>怎樣改善？</b><ul>';
+    rep.weak.forEach(function(s){
+      h+='<li><b>'+esc(s.name)+'：</b>'+esc((SKILLS[s.id]&&SKILLS[s.id].tip)||'多練習同類題目，並重看解說。')+'</li>';
+    });
+    h+='</ul></div>';
+    var seen={};
+    rep.weak.forEach(function(s){
+      var idx=u.skillReview&&u.skillReview[s.id];
+      if(idx!==undefined&&u.review&&u.review[idx]&&!seen[idx]){
+        seen[idx]=1;
+        h+='<details class="review-tip"><summary>📖 重看溫習卡：'+esc(u.review[idx].t)+'</summary><div>'+esc(u.review[idx].d)+'</div></details>';
+      }
+    });
+  }else{
+    h+='<div class="advice"><b>太棒了！</b>你已掌握今次所有能力，繼續保持！</div>';
+  }
+  if(rep.wrongs.length){
+    h+='<h3>錯題回顧</h3>';
+    rep.wrongs.slice(0,8).forEach(function(e){h+=wrongItemHTML(e,rep.isQuiz)});
+    if(rep.wrongs.length>8)h+='<div class="rep-sub">還有 '+(rep.wrongs.length-8)+' 題錯題，已包括在加強練習中。</div>';
+  }
+  return h+'</div>';
+}
 function showResult(){
   showScreen('result');sndWin();confetti();
   var u=DATA[S.cur];var total=S.rq.length;
@@ -1017,6 +1454,7 @@ function showResult(){
   }
   saveProgress();
 
+  buildReportData();
   var starH='';for(var i=0;i<3;i++)starH+='<span class="'+(i<stars?'got':'no')+'">★</span>';
   var msg=stars===3?'太棒了！完美表現！🎉':stars===2?'做得很好！繼續努力！👏':stars===1?'不錯！再試一次可以更好！💪':'別灰心，多練習就會進步！💪';
 
@@ -1025,17 +1463,157 @@ function showResult(){
   h+='<div class="rstars">'+starH+'</div>';
   h+='<div class="rmsg">'+msg+'</div>';
   h+='<div class="rsub">正確率：'+pct+'%'+(S.mode==='two'?'<br>'+S.names[0]+': '+S.pts[0]+' 分 | '+S.names[1]+': '+S.pts[1]+' 分':'')+'</div>';
+  h+=reportHTML();
   h+='<div class="rbtns">';
+  if(S.report && S.report.weak.length)h+='<button class="btn btn-gold" onclick="startTargetPractice()">🎯 立即加強練習</button>';
+  var rv=firstWeakReview();
+  if(rv!==null)h+='<button class="btn btn-ghost" onclick="showReviewCard('+rv+')">📖 重看溫習卡</button>';
   h+='<button class="btn btn-primary" onclick="goHome()">返回主頁</button>';
   h+='<button class="btn btn-ghost" onclick="enterUnit(\''+S.cur+'\')">再挑戰一次</button>';
   h+='</div>';
   document.getElementById('resultBox').innerHTML=h;
 }
 
+// TARGETED PRACTICE
+function cloneQuestion(q){
+  var c={};for(var k in q)c[k]=q[k];
+  if(q.opts)c.opts=q.opts.slice();
+  if(Object.prototype.toString.call(q.ans)==='[object Array]')c.ans=q.ans.slice();
+  return c;
+}
+function practiceSet(){
+  var rep=S.report;if(!rep)return [];
+  var qs=[],seen={};
+  function add(q,skill){if(!q||seen[q.q])return;seen[q.q]=1;var c=cloneQuestion(q);c.skill=skill||c.skill||'';qs.push(c);}
+  rep.wrongs.forEach(function(e){
+    add({type:e.type,q:e.q,opts:(e.opts||[]).slice(),ans:(Object.prototype.toString.call(e.ans)==='[object Array]')?e.ans.slice():e.ans,explain:e.explain||'',passage:e.passage||'',skill:e.skill||'',_src:e.src||''},e.skill);
+  });
+  var weak=rep.weak.map(function(s){return s.id});
+  var round=0,guard=0;
+  while(qs.length<8&&guard++<100){
+    var added=false;
+    weak.forEach(function(id){
+      var bank=PRACTICE[id]||[];
+      if(round<bank.length){add(bank[round],id);added=true;}
+    });
+    if(!added)break;
+    round++;
+  }
+  if(qs.length<3){
+    var pool=[];
+    UNIT_KEYS.forEach(function(k){DATA[k].questions.forEach(function(q){if(weak.indexOf(q.skill)>=0)pool.push(q)})});
+    shuffle(pool);
+    pool.forEach(function(q){if(qs.length<6)add(q,q.skill)});
+  }
+  return qs.slice(0,8);
+}
+function startTargetPractice(){
+  if(!S.report)return;
+  var qs=practiceSet();if(!qs.length)return;
+  qs.forEach(shuffleChoice);
+  S.pr={qs:qs,idx:0,log:[],answered:false,weak:S.report.weak.map(function(s){return s.id}),before:S.report.stats};
+  showScreen('practice');renderPracticeQ();
+}
+function prLog(q,chosen,correct){
+  var ans=Object.prototype.toString.call(q.ans)==='[object Array]'?q.ans.slice():q.ans;
+  S.pr.log.push({q:q.q,type:q.type,skill:q.skill||'',opts:(q.opts||[]).slice(),ans:ans,chosen:Object.prototype.toString.call(chosen)==='[object Array]'?chosen.slice():chosen,correct:correct,explain:q.explain||''});
+}
+function renderPracticeQ(){
+  if(S.pr.idx>=S.pr.qs.length){showPracticeResult();return}
+  var q=S.pr.qs[S.pr.idx],sp=document.getElementById('screen-practice');
+  S.pr.answered=false;
+  var h='<div class="exam-progress"><span>加強練習 '+(S.pr.idx+1)+' / '+S.pr.qs.length+'</span><span class="ep-marks">'+esc(skillName(q.skill))+'</span></div>';
+  h+='<div class="card">';
+  if(q.passage)h+='<details class="passage" open><summary>閱讀文章（可收起）</summary><div class="p-body">'+esc(q.passage)+'</div></details>';
+  h+='<div class="qtext">'+esc(q.q)+'</div>';
+  if(q.type==='mc'){
+    var letters='ABCD';
+    q.opts.forEach(function(o,i){h+='<button class="opt" onclick="prAnsMC(this,'+i+')"><span class="ltag">'+letters.charAt(i)+'</span><span>'+esc(o)+'</span></button>';});
+  }else if(q.type==='tf'){
+    h+='<button class="opt" data-v="true" onclick="prAnsTF(this,true)"><span class="ltag">✓</span><span>對</span></button>';
+    h+='<button class="opt" data-v="false" onclick="prAnsTF(this,false)"><span class="ltag">✗</span><span>錯</span></button>';
+  }else if(q.type==='multi'){
+    S.pr.sel=[];
+    q.opts.forEach(function(o,i){h+='<button class="chk" data-i="'+i+'" onclick="prMultiToggle(this,'+i+')"><span class="box"></span><span>'+esc(o)+'</span></button>';});
+    h+='<div class="next-row" id="prMultiSubmit"><button class="btn btn-primary" onclick="prAnsMulti()">提交答案</button></div>';
+  }
+  h+='<div class="fb" id="prFb"></div>';
+  h+='<div class="next-row" id="prNextRow" style="display:none"><button class="btn btn-primary" onclick="prNext()">'+(S.pr.idx+1>=S.pr.qs.length?'完成 →':'下一題 →')+'</button></div>';
+  h+='</div>';
+  sp.innerHTML=h;
+}
+function prFeedback(ok,txt){
+  var fb=document.getElementById('prFb');
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.innerHTML='<div class="fb-title">'+(ok?'✓ 答對了！':'✗ 答錯了')+'</div>'+txt;
+  document.getElementById('prNextRow').style.display='';
+}
+function prAnsMC(el,idx){
+  if(S.pr.answered)return;S.pr.answered=true;
+  var q=S.pr.qs[S.pr.idx],opts=document.querySelectorAll('#screen-practice .opt');
+  opts.forEach(function(o){o.disabled=true});
+  var ok=idx===q.ans;
+  if(ok){el.classList.add('correct');sndCorrect();}else{el.classList.add('wrong');sndWrong();if(opts[q.ans])opts[q.ans].classList.add('correct');}
+  prLog(q,idx,ok);
+  prFeedback(ok,(ok?'':('正確答案：'+'ABCD'.charAt(q.ans)+'. '+esc(q.opts[q.ans])+'<br>'))+esc(q.explain||''));
+}
+function prAnsTF(el,val){
+  if(S.pr.answered)return;S.pr.answered=true;
+  var q=S.pr.qs[S.pr.idx],opts=document.querySelectorAll('#screen-practice .opt');
+  opts.forEach(function(o){o.disabled=true});
+  var ok=val===q.ans;
+  if(ok){el.classList.add('correct');sndCorrect();}else{el.classList.add('wrong');sndWrong();opts.forEach(function(o){if((o.dataset.v==='true')===(q.ans===true))o.classList.add('correct')});}
+  prLog(q,val,ok);
+  prFeedback(ok,(ok?'':('正確答案：'+(q.ans?'對':'錯')+'<br>'))+esc(q.explain||''));
+}
+function prMultiToggle(el,i){
+  if(S.pr.answered)return;
+  var pos=S.pr.sel.indexOf(i);
+  if(pos>=0)S.pr.sel.splice(pos,1);else S.pr.sel.push(i);
+  el.classList.toggle('sel');
+  el.querySelector('.box').textContent=el.classList.contains('sel')?'✓':'';
+}
+function prAnsMulti(){
+  if(S.pr.answered)return;S.pr.answered=true;
+  var q=S.pr.qs[S.pr.idx],sel=S.pr.sel.slice().sort(),ans=q.ans.slice().sort();
+  var ok=sel.length===ans.length&&sel.every(function(v,i){return v===ans[i]});
+  document.querySelectorAll('#screen-practice .chk').forEach(function(el){
+    el.disabled=true;var i=parseInt(el.dataset.i,10);
+    if(q.ans.indexOf(i)>=0)el.classList.add('ok');else if(el.classList.contains('sel'))el.classList.add('no');
+  });
+  var sub=document.getElementById('prMultiSubmit');if(sub)sub.style.display='none';
+  if(ok)sndCorrect();else sndWrong();
+  prLog(q,S.pr.sel,ok);
+  prFeedback(ok,(ok?'':('正確答案：'+q.ans.map(function(i){return q.opts[i]}).join('、')+'<br>'))+esc(q.explain||''));
+}
+function prNext(){S.pr.idx++;renderPracticeQ();}
+function showPracticeResult(){
+  var entries=S.pr.log;
+  var ids=S.pr.weak.length?S.pr.weak:uniqueSkillIds(entries);
+  var after=statsForSkills(ids,entries);
+  var before={};S.pr.before.forEach(function(s){before[s.id]=s});
+  var ok=entries.filter(function(e){return e.correct}).length;
+  var h='<div class="round-banner">加強練習完成！</div><div class="card result-hero practice-done">';
+  h+='<h2>💪 練習完成！</h2>';
+  h+='<div class="bigscore">'+ok+' / '+entries.length+'</div>';
+  h+='<div class="report" style="margin-top:10px"><h3>能力對比</h3>';
+  after.forEach(function(s){
+    var b=before[s.id];
+    h+='<div class="skill-row"><span class="skill-name">'+esc(s.name)+'</span><span class="skill-pill'+(s.ok===s.total?'':' weak')+'">'+(b?('單元 '+b.ok+'/'+b.total+' → '):'')+'練習 '+s.ok+'/'+s.total+'</span></div>';
+  });
+  h+='</div>';
+  h+='<div class="advice">'+(after.length&&after.every(function(s){return s.ok===s.total})?'你已掌握這些能力，太棒了！':'再練習一次，弱點就會越來越少！')+'</div>';
+  h+='<div class="rbtns"><button class="btn btn-gold" onclick="startTargetPractice()">再練一次</button>';
+  h+='<button class="btn btn-primary" onclick="showScreen(\'result\')">返回學習報告</button>';
+  h+='<button class="btn btn-ghost" onclick="goHome()">返回主頁</button></div></div>';
+  document.getElementById('screen-practice').innerHTML=h;
+  sndWin();confetti();
+}
+
 // STARS TABLE
 function showStars(){
   showScreen('stars');
-  var keys=['u1','u2','u3','u4','u5','u6','u7','u8','quiz'];
+  var keys=UNIT_KEYS.concat(['quiz']);
   var h='<tr><th>項目</th><th>星星</th><th>狀態</th></tr>';
   var total=0;
   keys.forEach(function(k){
@@ -1044,7 +1622,7 @@ function showStars(){
     var st='';for(var i=0;i<mx;i++)st+='<span class="'+(i<got?'got':'no')+'">★</span>';
     h+='<tr><td>'+u.title+'</td><td>'+st+'</td><td>'+(got>=mx?'已完成':'未完成')+'</td></tr>';
   });
-  ['A','B','C'].forEach(function(k){
+  ['A','B','C','D'].forEach(function(k){
     var p=PAPERS[k];var got=S.stars[p.id]||0;total+=got;
     h+='<tr><td>'+p.title+'</td><td>'+paperStarsHTML(p.id)+'</td><td>'+(got>=3?'已完成':got>0?'最佳 '+got+' 星':'未挑戰')+'</td></tr>';
   });
