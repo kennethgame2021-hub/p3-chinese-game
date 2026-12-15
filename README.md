@@ -33,30 +33,23 @@ Reports are shown after the lesson; only stars are saved between sessions.
 7. 閱讀理解：記敘文
 8. 閱讀理解：實用文
 
-**中閱特訓** (adapted from the 中閱 workbooks):
+**中閱特訓（已融入八個單元）**
 
-9. 篇章閱讀與語文運用（一）— 海洋公園、瑪利亞、邀請卡（46 題題庫）
-10. 篇章閱讀與語文運用（二）— 校工林伯、大力象、雀鳥劇場（56 題題庫）
-11. 篇章閱讀與語文運用（三）— 小蔚生病、明澤作弊 + 考場特訓（75 題題庫）
-12. 第四單元：雙胞胎、小松鼠開學、太平山親子遊（67 題題庫）
-13. 第五單元：爺爺的農作物、全校運動會、帶小狗散步（62 題題庫）
-14. 第六單元：受傷的足球隊員、志偉下棋、北京書信（89 題題庫）
-15. 第七單元：台灣士林夜市、小蝸牛、舊曲新詞創作比賽（78 題題庫）
-16. 第八單元：水仙花、新鄰居的日記（27 題題庫）
+All 500 questions from the three 中閱 workbooks are **merged into the eight
+original units**, not shown as separate cards (same approach as the P.5 game):
 
-The 中閱特訓 banks have been expanded from all three workbooks (第一本 27 張
-照片：第一至第三單元；第二本 `中文閱讀理解 三年級（二）` 及第三本
-`中文閱讀理解 三年級（三）` 各 28 張照片：涵蓋第三單元考場特訓後半及第四至
-第八單元): reading questions, vocabulary and idioms, measure words, punctuation,
-sentence reordering, expansion, rewriting, rhetoric, radicals, sentence
-ordering, continuation and sentence writing, with 500 questions across z1–z8
-(46/56/75/67/62/89/78/27). Each 中閱特訓 round draws **10 random questions**
-(`draw:10`) so repeated plays show different questions; the report still
-tracks every skill in the round. The Summary Enhancement practice bank has
+- reading questions join the reading units: 記敘文 → u7, 實用文 → u8;
+- language questions join u1–u6 by skill (詞語/成語/部首 → u1–u2, 關聯詞與
+  重組 → u3, 改寫 → u4, 擴張與修辭 → u5, 排句與標點 → u6).
+
+Every unit now draws **10 random questions per round** (`draw:10`) so repeated
+plays show different questions; the 模擬小測 also draws from the merged pool.
+The hidden source banks z1–z8 (46/56/75/67/62/89/78/27 questions) remain in
+`units.js` for future additions. The Summary Enhancement practice bank has
 also been expanded with the same workbook drills (313 questions). Total stars
-are now **34** (16 units + quiz + 5 papers: A, B, C, D, E).
+are now **26** (8 units + quiz + 5 papers: A, B, C, D, E).
 
-There is also a mixed **模擬小測** across all sixteen units.
+There is also a mixed **模擬小測** across all eight units.
 
 ## Exam mock papers
 
@@ -132,5 +125,5 @@ All answers are tap-only. Children do not need to type Chinese:
   計時練習。
 - 建議練習次序：先做 **Paper E**（預測卷）→ **Paper C**（2024-25 溫習卷）→
   **Paper D**（中閱特訓）；每次完成後看學習報告，按弱項按「立即加強練習」，
-  再回 z4–z8 中閱特訓抽題鞏固。Paper E 的答案以中閱導師批改版本及文章內容為
-  依據，個別推論題可與孩子討論。
+  再回 u1–u8 已融入的中閱題庫抽題鞏固。Paper E 的答案以中閱導師批改版本及
+  文章內容為依據，個別推論題可與孩子討論。

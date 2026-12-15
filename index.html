@@ -278,10 +278,8 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
       <button class="small-btn" onclick="resetAll()">重設全部進度</button>
     </div>
   </div>
-  <h2 class="sec-title">第二段考準備 <span class="tag t3">八個單元 + 小測</span></h2>
+  <h2 class="sec-title">第二段考準備 <span class="tag t3">八個單元（已融入中閱特訓） + 小測</span></h2>
   <div class="unit-grid" id="newUnitGrid"></div>
-  <h2 class="sec-title">中閱特訓（補習題） <span class="tag t3">閱讀 + 語文運用</span></h2>
-  <div class="unit-grid" id="zhongyueUnitGrid"></div>
   <h2 class="sec-title">第二段考模擬卷（C + 預測卷 E + 中閱卷 D） <span class="tag t3">點選作答</span></h2>
   <div class="paper-grid" id="newPaperGrid"></div>
   <details class="old-details" id="oldSection">
@@ -353,7 +351,7 @@ var SKILLS={
  sentence:{name:'句子運用',tip:'先讀完整句，留意主語、動作和賓語，再判斷句子是否通順。'}
 };
 
-var UNIT_KEYS=['u1','u2','u3','u4','u5','u6','u7','u8','z1','z2','z3','z4','z5','z6','z7','z8'];
+var UNIT_KEYS=['u1','u2','u3','u4','u5','u6','u7','u8'];
 var MAIN_UNIT_KEYS=['u1','u2','u3','u4','u5','u6','u7','u8'];
 var ZHONGYUE_KEYS=['z1','z2','z3','z4','z5','z6','z7','z8'];
 
@@ -1149,8 +1147,10 @@ Object.keys(TAGS).forEach(function(k){DATA[k].questions.forEach(function(q,i){q.
 
 // Which review card to suggest for each skill in each unit
 var SKILL_REVIEW={
- u1:{vocab:0,colloc:1},u2:{vocab:0,colloc:2},u3:{conj:1},u4:{rewrite:0},
- u5:{expand:0,rhetoric:1},u6:{order:0,punct:1},u7:{narr:0,rhetoric:2},u8:{practical:0},
+ u1:{vocab:0,colloc:1,idiom:0,radical:1,synonym:2},u2:{vocab:0,colloc:2,idiom:1,radical:2,synonym:2},
+ u3:{conj:1,sentence:2},u4:{rewrite:0,sentence:0},
+ u5:{expand:0,rhetoric:1,sentence:0},u6:{order:0,punct:1,sentence:0},
+ u7:{narr:0,rhetoric:2,sentence:2},u8:{practical:0,narr:2},
  z1:{narr:0,practical:1,vocab:2,colloc:2,idiom:2,order:0,conj:3,sentence:3,punct:3,radical:3},
  z2:{narr:0,order:1,punct:2,rhetoric:2,vocab:3,colloc:3,idiom:3,synonym:3,sentence:3,expand:3,rewrite:3,radical:3},
  z3:{narr:0,order:1,rhetoric:2,radical:2,vocab:3,colloc:3,idiom:3,punct:3,sentence:3,synonym:3,rewrite:3,expand:3},
@@ -1161,6 +1161,29 @@ var SKILL_REVIEW={
  z8:{narr:0,practical:1,vocab:2,colloc:2}
 };
 Object.keys(SKILL_REVIEW).forEach(function(k){DATA[k].skillReview=SKILL_REVIEW[k]});
+
+// ===== Merge the hidden 中閱特訓 bank into the original eight units =====
+// Reading questions go to the reading units; language questions go by skill.
+function zhongyueTarget(q){
+ switch(q.skill){
+  case 'vocab':case 'colloc':case 'idiom':case 'radical':return 'u1';
+  case 'synonym':return 'u2';
+  case 'conj':case 'sentence':return 'u3';
+  case 'rewrite':return 'u4';
+  case 'expand':case 'rhetoric':return 'u5';
+  case 'order':case 'punct':return 'u6';
+  case 'narr':return 'u7';
+  case 'practical':return 'u8';
+ }
+ return 'u7';
+}
+ZHONGYUE_KEYS.forEach(function(k){
+ var src=DATA[k];if(!src)return;
+ src.questions.forEach(function(q){
+  var target=DATA[zhongyueTarget(q)];
+  if(!target.questions.some(function(x){return x.q===q.q}))target.questions.push(q);
+ });
+});
 
 // ===== Curated related-question bank for the weakness report =====
 var PRACTICE={
@@ -1981,7 +2004,7 @@ sections:[
 // STATE
 var S={mode:'single',cur:null,rq:[],ri:0,pts:[0,0],turn:0,stars:{},sound:true,names:['爸爸','孩子'],log:[[],[]],report:null,pr:null,reviewFromReport:false};
 var LS_KEY='gs_p3_v1';
-function loadProgress(){try{var d=localStorage.getItem(LS_KEY);if(d)S.stars=JSON.parse(d)}catch(e){}}
+function loadProgress(){try{var d=localStorage.getItem(LS_KEY);if(d)S.stars=JSON.parse(d);var ok={};UNIT_KEYS.concat(['quiz']).forEach(function(k){ok[k]=1});Object.keys(PAPERS).forEach(function(k){ok[PAPERS[k].id]=1});var changed=false;Object.keys(S.stars).forEach(function(k){if(!ok[k]){delete S.stars[k];changed=true}});if(changed)saveProgress()}catch(e){}}
 function saveProgress(){try{localStorage.setItem(LS_KEY,JSON.stringify(S.stars))}catch(e){}}
 function totalStars(){var t=0;for(var k in S.stars)t+=S.stars[k];return t}
 
@@ -2057,7 +2080,6 @@ function renderPaperGrid(elId,keys){
 }
 function renderHome(){
   renderUnitGrid('newUnitGrid',MAIN_UNIT_KEYS.concat(['quiz']));
-  renderUnitGrid('zhongyueUnitGrid',ZHONGYUE_KEYS);
   renderPaperGrid('newPaperGrid',['C','E','D']);
   renderPaperGrid('paperGrid',['A','B']);
   document.getElementById('totalStars').textContent=totalStars();
@@ -2115,7 +2137,7 @@ function revNav(d){
 function startRounds(){
   var u=DATA[S.cur];
   var bank=u.questions.slice();shuffle(bank);
-  var n=(S.cur==='quiz')?bank.length:Math.min(u.draw||bank.length,bank.length);
+  var n=(S.cur==='quiz')?bank.length:Math.min(u.draw||10,bank.length);
   S.rq=bank.slice(0,n);S.rq.forEach(shuffleChoice);
   S.ri=0;S.pts=[0,0];S.turn=0;S.log=[[],[]];S.report=null;S.pr=null;
   showScreen('quiz');renderQ();
